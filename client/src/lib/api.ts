@@ -1,4 +1,23 @@
 import type { Project, File, ChatSession, ChatMessage } from '@shared/schema';
+import type { ProjectTemplate } from '@shared/templates';
+
+export interface TemplateInfo {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  icon: string;
+  tags: string[];
+  difficulty: string;
+  estimatedTime: string;
+  fileCount: number;
+}
+
+export interface ProjectFromTemplateResponse {
+  project: Project;
+  files: File[];
+  session: ChatSession;
+}
 
 const API_BASE = '/api';
 
@@ -65,6 +84,37 @@ export const api = {
     getHistory: (sessionId: string) => fetchApi<ChatMessage[]>(`/chat/history/${sessionId}`),
     deleteSession: (sessionId: string) => fetchApi<void>(`/chat/session/${sessionId}`, { method: 'DELETE' }),
   },
+
+  templates: {
+    list: () => fetchApi<TemplateInfo[]>('/templates'),
+    createFromTemplate: (templateId: string, projectName?: string) => 
+      fetchApi<ProjectFromTemplateResponse>('/project/from-template', {
+        method: 'POST',
+        body: JSON.stringify({ templateId, projectName }),
+      }),
+  },
+
+  execution: {
+    getRunConfig: (projectId: string) => fetchApi<{
+      language: string;
+      entryPoint: string | null;
+      runCommand: string[];
+      missingDependencies: string[];
+      canRun: boolean;
+      suggestion: string;
+    }>(`/project/${projectId}/run-config`),
+    analyze: (projectId: string) => fetchApi<{
+      language: string;
+      entryPoint: string | null;
+      runCommand: string[];
+      hasPackageJson: boolean;
+      hasRequirementsTxt: boolean;
+      hasPyprojectToml: boolean;
+      dependencies: string[];
+      missingDependencies: string[];
+      suggestion: string;
+    }>(`/project/${projectId}/analyze`, { method: 'POST' }),
+  },
 };
 
 export type ChatStreamCallback = (data: {
@@ -75,6 +125,20 @@ export type ChatStreamCallback = (data: {
   error?: string;
   name?: string;
   projectId?: string;
+  file?: {
+    id: string;
+    path: string;
+    content: string;
+    language?: string;
+  };
+  count?: number;
+  files?: { id: string; path: string }[];
+  jobId?: string;
+  stream?: 'stdout' | 'stderr';
+  data?: string;
+  exitCode?: number;
+  signal?: string;
+  duration?: number;
 }) => void;
 
 export class ChatWebSocket {
@@ -108,8 +172,8 @@ export class ChatWebSocket {
       this.ws.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
-          const sessionId = data.sessionId;
-          const callback = this.callbacks.get(sessionId);
+          const id = data.sessionId || data.jobId;
+          const callback = this.callbacks.get(id);
           if (callback) {
             callback(data);
           }
@@ -143,6 +207,59 @@ export class ChatWebSocket {
     }));
 
     this.callbacks.delete(sessionId);
+  }
+
+  executeCode(
+    jobId: string,
+    language: 'javascript' | 'typescript' | 'python' | 'bash',
+    code: string,
+    callback: ChatStreamCallback,
+    timeout?: number
+  ) {
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+      throw new Error('WebSocket not connected');
+    }
+
+    this.callbacks.set(jobId, callback);
+
+    this.ws.send(JSON.stringify({
+      type: 'execute:start',
+      jobId,
+      language,
+      code,
+      timeout,
+    }));
+  }
+
+  stopExecution(jobId: string) {
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+
+    this.ws.send(JSON.stringify({
+      type: 'execute:stop',
+      jobId,
+    }));
+
+    this.callbacks.delete(jobId);
+  }
+
+  smartExecute(
+    jobId: string,
+    projectId: string,
+    callback: ChatStreamCallback,
+    timeout?: number
+  ) {
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+      throw new Error('WebSocket not connected');
+    }
+
+    this.callbacks.set(jobId, callback);
+
+    this.ws.send(JSON.stringify({
+      type: 'execute:smart',
+      jobId,
+      projectId,
+      timeout,
+    }));
   }
 
   disconnect() {

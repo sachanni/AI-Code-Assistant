@@ -1,17 +1,13 @@
-import OpenAI from "openai";
+import { GoogleGenAI, Content } from "@google/genai";
 
-const GEMINI_API_KEY = process.env.AI_INTEGRATIONS_GEMINI_API_KEY;
-const GEMINI_BASE_URL = process.env.AI_INTEGRATIONS_GEMINI_BASE_URL;
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || process.env.AI_INTEGRATIONS_GEMINI_API_KEY;
 
-if (!GEMINI_API_KEY || !GEMINI_BASE_URL) {
-  console.warn("AI Integrations not configured - AI features will not work");
+if (!GEMINI_API_KEY || GEMINI_API_KEY === "_DUMMY_API_KEY_") {
+  console.warn("Gemini API key not configured - AI features will not work");
 }
 
-const openai = GEMINI_API_KEY && GEMINI_BASE_URL
-  ? new OpenAI({
-      apiKey: GEMINI_API_KEY,
-      baseURL: GEMINI_BASE_URL,
-    })
+const ai = GEMINI_API_KEY && GEMINI_API_KEY !== "_DUMMY_API_KEY_"
+  ? new GoogleGenAI({ apiKey: GEMINI_API_KEY })
   : null;
 
 const SYSTEM_PROMPT = `You are an expert software developer AI assistant. Your role is to:
@@ -19,26 +15,49 @@ const SYSTEM_PROMPT = `You are an expert software developer AI assistant. Your r
 1. Understand user requirements from natural language descriptions
 2. Generate clean, production-ready code
 3. Follow best practices and design patterns
-4. Explain your implementation decisions
-5. Create well-structured project files
+4. Create well-structured project files
+
+CRITICAL FILE FORMAT RULES - You MUST follow this exact format for EVERY file you generate:
+
+### path/to/filename.ext
+
+\`\`\`language
+code content here
+\`\`\`
+
+IMPORTANT:
+- The ### header MUST be immediately followed by the filepath (e.g., "### src/index.ts")
+- NO extra text, backticks, or formatting around the filepath in the header
+- The code block MUST start on the very next line after the header
+- Include the language identifier in the code fence (typescript, javascript, json, etc.)
+- Generate ALL files needed for the project to work
+- Use relative paths from project root (e.g., src/app.ts, not just app.ts)
+
+Example correct format:
+
+### src/index.ts
+
+\`\`\`typescript
+import express from 'express';
+const app = express();
+app.listen(3000);
+\`\`\`
+
+### package.json
+
+\`\`\`json
+{
+  "name": "my-app",
+  "scripts": { "start": "node src/index.js" }
+}
+\`\`\`
 
 Guidelines:
 - Write TypeScript by default unless specified otherwise
 - Use modern syntax and features
 - Include proper error handling
-- Add helpful comments for complex logic
-- Follow the project's existing code style when context is provided
-
-When generating code:
-- Start with a brief explanation of your approach
-- Generate complete, runnable code
-- Organize code into appropriate files
-- Include any necessary dependencies
-
-Format your responses with clear sections:
-- Use markdown for formatting
-- Use code blocks with language tags for code
-- Clearly separate file contents with headers like "### filename.ts"`;
+- Keep explanations brief - focus on generating the actual files
+- Generate complete, runnable code in properly structured files`;
 
 export interface StreamChunk {
   type: "thinking" | "explanation" | "code" | "file" | "text";
@@ -70,8 +89,8 @@ export async function* streamChatResponse(
   prompt: string,
   context?: ChatContext
 ): AsyncGenerator<StreamChunk> {
-  if (!openai) {
-    yield { type: "text", content: "AI service is not configured. Please set up the Gemini API integration." };
+  if (!ai) {
+    yield { type: "text", content: "AI service is not configured. Please set up the Gemini API key in the Secrets tab." };
     return;
   }
 
@@ -84,36 +103,36 @@ export async function* streamChatResponse(
         .join("\n\n")}\n\nUser request: ${prompt}`;
     }
 
-    const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [
-      { role: "system", content: SYSTEM_PROMPT },
-    ];
+    const contents: Content[] = [];
 
     if (context?.conversationHistory) {
       for (const msg of context.conversationHistory) {
-        messages.push({
-          role: msg.role === "user" ? "user" : "assistant",
-          content: msg.content,
+        contents.push({
+          role: msg.role === "user" ? "user" : "model",
+          parts: [{ text: msg.content }],
         });
       }
     }
 
-    messages.push({ role: "user", content: fullPrompt });
+    contents.push({ role: "user", parts: [{ text: fullPrompt }] });
 
     yield { type: "thinking", content: "" };
 
-    const stream = await openai.chat.completions.create({
+    const response = await ai.models.generateContentStream({
       model: "gemini-2.5-flash",
-      messages,
-      stream: true,
-      max_tokens: 8192,
-      temperature: 0.7,
+      config: {
+        systemInstruction: SYSTEM_PROMPT,
+        maxOutputTokens: 8192,
+        temperature: 0.7,
+      },
+      contents,
     });
 
     let inCodeBlock = false;
     let accumulatedContent = "";
 
-    for await (const chunk of stream) {
-      const text = chunk.choices[0]?.delta?.content;
+    for await (const chunk of response) {
+      const text = chunk.text;
       if (text) {
         accumulatedContent += text;
         
@@ -134,28 +153,25 @@ export async function* streamChatResponse(
 }
 
 export async function extractProjectName(prompt: string): Promise<string> {
-  if (!openai) {
+  if (!ai) {
     return "new-project";
   }
 
   try {
-    const response = await openai.chat.completions.create({
+    const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      messages: [
-        {
-          role: "user",
-          content: `Analyze this user prompt and suggest a short, kebab-case project name (2-4 words, lowercase, hyphens only). Examples: "todo-api", "weather-app", "chat-bot", "expense-tracker".
+      config: {
+        maxOutputTokens: 50,
+        temperature: 0.3,
+      },
+      contents: `Analyze this user prompt and suggest a short, kebab-case project name (2-4 words, lowercase, hyphens only). Examples: "todo-api", "weather-app", "chat-bot", "expense-tracker".
 
 User prompt: "${prompt}"
 
-Respond with ONLY the project name, nothing else. No quotes, no explanation.`
-        }
-      ],
-      max_tokens: 50,
-      temperature: 0.3,
+Respond with ONLY the project name, nothing else. No quotes, no explanation.`,
     });
 
-    const name = (response.choices[0]?.message?.content || "new-project")
+    const name = (response.text || "new-project")
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9-]/g, "-")
@@ -177,7 +193,7 @@ export async function generateArchitectReview(code: string): Promise<{
   criticalIssues: string[];
   approved: boolean;
 }> {
-  if (!openai) {
+  if (!ai) {
     return {
       score: 0,
       feedback: {},
@@ -211,13 +227,16 @@ Respond with a JSON object containing:
 Only respond with valid JSON, no markdown or other text.`;
 
   try {
-    const response = await openai.chat.completions.create({
+    const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      messages: [{ role: "user", content: reviewPrompt }],
-      max_tokens: 4096,
+      config: {
+        maxOutputTokens: 4096,
+        responseMimeType: "application/json",
+      },
+      contents: reviewPrompt,
     });
 
-    const text = response.choices[0]?.message?.content || "{}";
+    const text = response.text || "{}";
     const cleanedText = text.replace(/```json\n?|\n?```/g, "").trim();
     
     let parsed;

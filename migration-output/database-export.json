@@ -1,0 +1,1218 @@
+{
+  "exportedAt": "2025-12-16T16:33:21.919Z",
+  "version": "1.0",
+  "schemas": [
+    {
+      "name": "users",
+      "columns": [
+        {
+          "name": "id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": "gen_random_uuid()",
+          "isPrimaryKey": true
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "password",
+          "type": "text",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "email",
+          "type": "character varying",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "first_name",
+          "type": "character varying",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "last_name",
+          "type": "character varying",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "profile_image_url",
+          "type": "character varying",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "sessions",
+      "columns": [
+        {
+          "name": "sid",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": true
+        },
+        {
+          "name": "sess",
+          "type": "jsonb",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "expire",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "projects",
+      "columns": [
+        {
+          "name": "id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": "gen_random_uuid()",
+          "isPrimaryKey": true
+        },
+        {
+          "name": "user_id",
+          "type": "character varying",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "language",
+          "type": "character varying",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "user_id",
+          "refTable": "users",
+          "refColumn": "id"
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "columns": [
+        {
+          "name": "id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": "gen_random_uuid()",
+          "isPrimaryKey": true
+        },
+        {
+          "name": "project_id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "path",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "defaultValue": "''::text",
+          "isPrimaryKey": false
+        },
+        {
+          "name": "language",
+          "type": "character varying",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "project_id",
+          "refTable": "projects",
+          "refColumn": "id"
+        }
+      ]
+    },
+    {
+      "name": "chat_sessions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": "gen_random_uuid()",
+          "isPrimaryKey": true
+        },
+        {
+          "name": "project_id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "project_id",
+          "refTable": "projects",
+          "refColumn": "id"
+        }
+      ]
+    },
+    {
+      "name": "chat_messages",
+      "columns": [
+        {
+          "name": "id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": "gen_random_uuid()",
+          "isPrimaryKey": true
+        },
+        {
+          "name": "session_id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "role",
+          "type": "USER-DEFINED",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "session_id",
+          "refTable": "chat_sessions",
+          "refColumn": "id"
+        }
+      ]
+    },
+    {
+      "name": "architect_reviews",
+      "columns": [
+        {
+          "name": "id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": "gen_random_uuid()",
+          "isPrimaryKey": true
+        },
+        {
+          "name": "message_id",
+          "type": "character varying",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "score",
+          "type": "integer",
+          "nullable": false,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "feedback",
+          "type": "jsonb",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "suggestions",
+          "type": "jsonb",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "critical_issues",
+          "type": "jsonb",
+          "nullable": true,
+          "defaultValue": null,
+          "isPrimaryKey": false
+        },
+        {
+          "name": "approved",
+          "type": "text",
+          "nullable": true,
+          "defaultValue": "'false'::text",
+          "isPrimaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "defaultValue": "now()",
+          "isPrimaryKey": false
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "message_id",
+          "refTable": "chat_messages",
+          "refColumn": "id"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "users": [
+      {
+        "id": "51418664",
+        "username": null,
+        "password": null,
+        "email": "niraj.test17@outlook.com",
+        "first_name": "niraj",
+        "last_name": "test17",
+        "profile_image_url": null,
+        "created_at": "2025-12-16T07:18:07.150Z",
+        "updated_at": "2025-12-16T07:18:07.150Z"
+      },
+      {
+        "id": "cdc878db-ad04-4d1e-89b2-5fd5c6f8e319",
+        "username": null,
+        "password": "$2b$10$G80w4LX3u80N5ks1LEdIKe.2Vr6aspJGaWjn1ZQDr2wYh2tBVxkPu",
+        "email": "nirajsachan1982@gmail.com",
+        "first_name": "Niraj",
+        "last_name": "Sachan",
+        "profile_image_url": null,
+        "created_at": "2025-12-16T07:35:00.264Z",
+        "updated_at": "2025-12-16T07:35:00.264Z"
+      }
+    ],
+    "sessions": [
+      {
+        "sid": "8-xAAsvy4ynbHurF94odIl1etwNucep8",
+        "sess": {
+          "cookie": {
+            "path": "/",
+            "secure": false,
+            "expires": "2025-12-23T07:35:00.268Z",
+            "httpOnly": true,
+            "sameSite": "lax",
+            "originalMaxAge": 604800000
+          },
+          "userId": "cdc878db-ad04-4d1e-89b2-5fd5c6f8e319",
+          "replit.com": {
+            "code_verifier": "2BjIb6J5aOioY__k-cCxghyf7Q9YVnIZEBugOfKrZaU"
+          }
+        },
+        "expire": "2025-12-23T10:28:04.000Z"
+      }
+    ],
+    "projects": [
+      {
+        "id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "user_id": null,
+        "name": "todo",
+        "description": "Created by AI Code Assistant",
+        "language": null,
+        "created_at": "2025-12-15T17:59:27.707Z",
+        "updated_at": "2025-12-16T06:05:16.376Z"
+      },
+      {
+        "id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "user_id": null,
+        "name": "new-project",
+        "description": "Modern React application with TypeScript, Vite, and TailwindCSS. Perfect for building interactive web applications.",
+        "language": "React",
+        "created_at": "2025-12-16T08:11:05.296Z",
+        "updated_at": "2025-12-16T08:13:51.392Z"
+      },
+      {
+        "id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "user_id": null,
+        "name": "user",
+        "description": "Complete full-stack application with React frontend, Express backend, and PostgreSQL database.",
+        "language": "React",
+        "created_at": "2025-12-16T10:08:10.161Z",
+        "updated_at": "2025-12-16T10:08:39.151Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "0a54a39b-4126-49ee-b1eb-b5e56495ea80",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "package.json",
+        "content": "{\n  \"name\": \"express-todo-api\",\n  \"version\": \"1.0.0\",\n  \"description\": \"A simple Express.js REST API for a todo list\",\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"start\": \"node dist/index.js\",\n    \"dev\": \"ts-node-dev --respawn --transpile-only src/index.ts\",\n    \"build\": \"tsc\",\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"express\": \"^4.19.2\"\n  },\n  \"devDependencies\": {\n    \"@types/express\": \"^4.17.21\",\n    \"@types/node\": \"^20.12.12\",\n    \"ts-node-dev\": \"^2.0.0\",\n    \"typescript\": \"^5.4.5\"\n  }\n}",
+        "language": "json",
+        "created_at": "2025-12-16T06:05:24.795Z",
+        "updated_at": "2025-12-16T06:05:24.795Z"
+      },
+      {
+        "id": "1e48c081-c488-4ac4-8e1b-f3ebb87c87a5",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "tsconfig.json",
+        "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"CommonJS\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./dist\",\n    \"esModuleInterop\": true,\n    \"forceConsistentCasingInFileNames\": true,\n    \"strict\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src/**/*.ts\"],\n  \"exclude\": [\"node_modules\"]\n}",
+        "language": "json",
+        "created_at": "2025-12-16T06:05:24.800Z",
+        "updated_at": "2025-12-16T06:05:24.800Z"
+      },
+      {
+        "id": "5f6ee358-4e37-41b9-b0f9-2f2fbf01af32",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "src/types.ts",
+        "content": "export interface Todo {\n  id: number;\n  title: string;\n  completed: boolean;\n}",
+        "language": "typescript",
+        "created_at": "2025-12-16T06:05:24.803Z",
+        "updated_at": "2025-12-16T06:05:24.803Z"
+      },
+      {
+        "id": "2f86492a-19bb-48fa-b9e4-1634f7db3f57",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "src/index.ts",
+        "content": "import express, { Request, Response } from 'express';\nimport { Todo } from './types';\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\n// Middleware to parse JSON bodies\napp.use(express.json());\n\n// In-memory data store for todos\nlet todos: Todo[] = [];\nlet nextId = 1;\n\n// GET all todos\napp.get('/todos', (req: Request, res: Response) => {\n  res.status(200).json(todos);\n});\n\n// GET a single todo by ID\napp.get('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const todo = todos.find(t => t.id === id);\n\n  if (todo) {\n    res.status(200).json(todo);\n  } else {\n    res.status(404).json({ message: 'Todo not found' });\n  }\n});\n\n// POST a new todo\napp.post('/todos', (req: Request, res: Response) => {\n  const { title } = req.body;\n\n  if (!title || typeof title !== 'string') {\n    return res.status(400).json({ message: 'Title is required and must be a string' });\n  }\n\n  const newTodo: Todo = {\n    id: nextId++,\n    title,\n    completed: false\n  };\n\n  todos.push(newTodo);\n  res.status(201).json(newTodo);\n});\n\n// PUT (update) an existing todo by ID\napp.put('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const { title, completed } = req.body;\n\n  const todoIndex = todos.findIndex(t => t.id === id);\n\n  if (todoIndex === -1) {\n    return res.status(404).json({ message: 'Todo not found' });\n  }\n\n  // Validate input\n  if (title !== undefined && typeof title !== 'string') {\n    return res.status(400).json({ message: 'Title must be a string if provided' });\n  }\n  if (completed !== undefined && typeof completed !== 'boolean') {\n    return res.status(400).json({ message: 'Completed must be a boolean if provided' });\n  }\n\n  // Update the todo\n  todos[todoIndex] = {\n    ...todos[todoIndex],\n    title: title !== undefined ? title : todos[todoIndex].title,\n    completed: completed !== undefined ? completed : todos[todoIndex].completed\n  };\n\n  res.status(200).json(todos[todoIndex]);\n});\n\n// DELETE a todo by ID\napp.delete('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const initialLength = todos.length;\n  todos = todos.filter(t => t.id !== id);\n\n  if (todos.length < initialLength) {\n    res.status(204).send(); // No content to send back, indicates success\n  } else {\n    res.status(404).json({ message: 'Todo not found' });\n  }\n});\n\n// Start the server\napp.listen(PORT, () => {\n  console.log(`Server is running on http://localhost:${PORT}`);\n});",
+        "language": "typescript",
+        "created_at": "2025-12-16T06:05:24.807Z",
+        "updated_at": "2025-12-16T06:05:24.807Z"
+      },
+      {
+        "id": "c8a15ad7-7147-4287-84ab-c4aa46436b3e",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "hello.py",
+        "content": "print(\"Hello World\")",
+        "language": "python",
+        "created_at": "2025-12-16T06:25:15.895Z",
+        "updated_at": "2025-12-16T06:28:17.117Z"
+      },
+      {
+        "id": "7407db38-355b-4bea-902e-03b2afe1b65d",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "long_running_loop.py",
+        "content": "import time\n\nprint(\"Starting long-running loop. Press Ctrl+C to stop.\")\n\ncounter = 0\ntry:\n    while True:\n        print(f\"Loop iteration: {counter}\")\n        counter += 1\n        time.sleep(1) # Wait for 1 second\nexcept KeyboardInterrupt:\n    print(\"\\nLoop stopped by user (Ctrl+C).\")",
+        "language": "python",
+        "created_at": "2025-12-16T06:30:33.504Z",
+        "updated_at": "2025-12-16T06:30:33.504Z"
+      },
+      {
+        "id": "ce764b13-0343-4b15-b74a-bc6cd8a052f6",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "src/public/index.html",
+        "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Simple Todo App</title>\n    <link rel=\"stylesheet\" href=\"/style.css\">\n</head>\n<body>\n    <div class=\"container\">\n        <h1>My Todo List</h1>\n\n        <form id=\"add-todo-form\">\n            <input type=\"text\" id=\"new-todo-title\" placeholder=\"Add a new todo\" required>\n            <button type=\"submit\">Add Todo</button>\n        </form>\n\n        <ul id=\"todo-list\">\n            <!-- Todos will be loaded here by JavaScript -->\n        </ul>\n    </div>\n\n    <script src=\"/script.js\"></script>\n</body>\n</html>",
+        "language": "html",
+        "created_at": "2025-12-16T07:57:37.538Z",
+        "updated_at": "2025-12-16T07:57:37.538Z"
+      },
+      {
+        "id": "95b7f58d-d94d-4a05-a80c-7e6e3c8c735d",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "src/public/style.css",
+        "content": "body {\n    font-family: Arial, sans-serif;\n    background-color: #f4f4f4;\n    margin: 0;\n    display: flex;\n    justify-content: center;\n    align-items: flex-start;\n    min-height: 100vh;\n    padding-top: 50px;\n}\n\n.container {\n    background-color: #fff;\n    padding: 30px;\n    border-radius: 8px;\n    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);\n    width: 100%;\n    max-width: 500px;\n}\n\nh1 {\n    text-align: center;\n    color: #333;\n    margin-bottom: 25px;\n}\n\n#add-todo-form {\n    display: flex;\n    margin-bottom: 20px;\n}\n\n#new-todo-title {\n    flex-grow: 1;\n    padding: 10px 15px;\n    border: 1px solid #ddd;\n    border-radius: 4px;\n    font-size: 16px;\n    margin-right: 10px;\n}\n\n#add-todo-form button {\n    padding: 10px 20px;\n    background-color: #007bff;\n    color: white;\n    border: none;\n    border-radius: 4px;\n    cursor: pointer;\n    font-size: 16px;\n}\n\n#add-todo-form button:hover {\n    background-color: #0056b3;\n}\n\n#todo-list {\n    list-style: none;\n    padding: 0;\n}\n\n#todo-list li {\n    background-color: #f9f9f9;\n    border: 1px solid #eee;\n    padding: 15px;\n    margin-bottom: 10px;\n    border-radius: 4px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    transition: background-color 0.2s ease;\n}\n\n#todo-list li.completed {\n    background-color: #e6ffe6;\n    text-decoration: line-through;\n    color: #888;\n}\n\n#todo-list li span {\n    flex-grow: 1;\n    margin-right: 10px;\n    cursor: pointer; /* To indicate it's clickable for toggle */\n}\n\n#todo-list li button {\n    background-color: #dc3545;\n    color: white;\n    border: none;\n    padding: 8px 12px;\n    border-radius: 4px;\n    cursor: pointer;\n    font-size: 14px;\n    margin-left: 5px;\n}\n\n#todo-list li button:hover {\n    background-color: #c82333;\n}\n\n#todo-list li .edit-input {\n    flex-grow: 1;\n    padding: 8px;\n    border: 1px solid #ddd;\n    border-radius: 4px;\n    font-size: 14px;\n    margin-right: 10px;\n}\n\n#todo-list li .edit-buttons button {\n    background-color: #28a745;\n    margin-left: 5px;\n}\n\n#todo-list li .edit-buttons button:hover {\n    background-color: #218838;\n}\n\n#todo-list li .edit-buttons button.cancel {\n    background-color: #6c757d;\n}\n#todo-list li .edit-buttons button.cancel:hover {\n    background-color: #5a6268;\n}",
+        "language": "css",
+        "created_at": "2025-12-16T07:57:37.542Z",
+        "updated_at": "2025-12-16T07:57:37.542Z"
+      },
+      {
+        "id": "23492cc0-caae-4094-b7f0-19360ef32f74",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "path": "src/public/script.js",
+        "content": "document.addEventListener('DOMContentLoaded', () => {\n    const todoList = document.getElementById('todo-list');\n    const addTodoForm = document.getElementById('add-todo-form');\n    const newTodoTitleInput = document.getElementById('new-todo-title');\n\n    const API_BASE_URL = '/todos'; // Our Express API endpoint\n\n    // --- Utility Functions ---\n\n    async function fetchTodos() {\n        try {\n            const response = await fetch(API_BASE_URL);\n            if (!response.ok) {\n                throw new Error(`HTTP error! status: ${response.status}`);\n            }\n            const todos = await response.json();\n            renderTodos(todos);\n        } catch (error) {\n            console.error('Error fetching todos:', error);\n            alert('Failed to load todos. Please try again.');\n        }\n    }\n\n    async function addTodo(title) {\n        try {\n            const response = await fetch(API_BASE_URL, {\n                method: 'POST',\n                headers: {\n                    'Content-Type': 'application/json',\n                },\n                body: JSON.stringify({ title }),\n            });\n            if (!response.ok) {\n                const errorData = await response.json();\n                throw new Error(errorData.message || `HTTP error! status: ${response.status}`);\n            }\n            newTodoTitleInput.value = ''; // Clear input\n            fetchTodos(); // Re-fetch and re-render all todos\n        } catch (error) {\n            console.error('Error adding todo:', error);\n            alert(`Failed to add todo: ${error.message}`);\n        }\n    }\n\n    async function updateTodo(id, updates) {\n        try {\n            const response = await fetch(`${API_BASE_URL}/${id}`, {\n                method: 'PUT',\n                headers: {\n                    'Content-Type': 'application/json',\n                },\n                body: JSON.stringify(updates),\n            });\n            if (!response.ok) {\n                const errorData = await response.json();\n                throw new Error(errorData.message || `HTTP error! status: ${response.status}`);\n            }\n            fetchTodos(); // Re-fetch and re-render all todos\n        } catch (error) {\n            console.error('Error updating todo:', error);\n            alert(`Failed to update todo: ${error.message}`);\n        }\n    }\n\n    async function deleteTodo(id) {\n        try {\n            const response = await fetch(`${API_BASE_URL}/${id}`, {\n                method: 'DELETE',\n            });\n            if (!response.ok && response.status !== 204) { // 204 No Content is a success for DELETE\n                const errorData = await response.json();\n                throw new Error(errorData.message || `HTTP error! status: ${response.status}`);\n            }\n            fetchTodos(); // Re-fetch and re-render all todos\n        } catch (error) {\n            console.error('Error deleting todo:', error);\n            alert(`Failed to delete todo: ${error.message}`);\n        }\n    }\n\n    // --- DOM Manipulation / Rendering ---\n\n    function renderTodos(todos) {\n        todoList.innerHTML = ''; // Clear existing list items\n        todos.forEach(todo => {\n            const listItem = document.createElement('li');\n            listItem.dataset.id = todo.id;\n            if (todo.completed) {\n                listItem.classList.add('completed');\n            }\n\n            const todoTitleSpan = document.createElement('span');\n            todoTitleSpan.textContent = todo.title;\n            todoTitleSpan.addEventListener('click', () => toggleTodoCompleted(todo.id, !todo.completed)); // Toggle on click\n\n            const deleteButton = document.createElement('button');\n            deleteButton.textContent = 'Delete';\n            deleteButton.addEventListener('click', () => deleteTodo(todo.id));\n\n            const editButton = document.createElement('button');\n            editButton.textContent = 'Edit';\n            editButton.style.backgroundColor = '#ffc107'; // Yellowish color for edit\n            editButton.style.color = '#333';\n            editButton.addEventListener('click', () => enableEditMode(listItem, todo.title));\n\n\n            listItem.append(todoTitleSpan, editButton, deleteButton);\n            todoList.appendChild(listItem);\n        });\n    }\n\n    function enableEditMode(listItem, currentTitle) {\n        const todoId = parseInt(listItem.dataset.id);\n        const originalSpan = listItem.querySelector('span');\n        const originalEditButton = listItem.querySelector('button:nth-of-type(1)'); // The edit button\n        const originalDeleteButton = listItem.querySelector('button:nth-of-type(2)'); // The delete button\n\n        const editInput = document.createElement('input');\n        editInput.type = 'text';\n        editInput.value = currentTitle;\n        editInput.classList.add('edit-input');\n\n        const saveButton = document.createElement('button');\n        saveButton.textContent = 'Save';\n        saveButton.classList.add('edit-buttons');\n        saveButton.addEventListener('click', async () => {\n            const newTitle = editInput.value.trim();\n            if (newTitle && newTitle !== currentTitle) {\n                await updateTodo(todoId, { title: newTitle });\n            } else {\n                // If title is empty or unchanged, just exit edit mode\n                fetchTodos(); // Re-render to revert\n            }\n        });\n\n        const cancelButton = document.createElement('button');\n        cancelButton.textContent = 'Cancel';\n        cancelButton.classList.add('edit-buttons', 'cancel');\n        cancelButton.addEventListener('click', () => fetchTodos()); // Re-render to revert to original state\n\n        // Replace original elements\n        listItem.replaceChild(editInput, originalSpan);\n        listItem.replaceChild(saveButton, originalEditButton);\n        listItem.replaceChild(cancelButton, originalDeleteButton);\n\n        editInput.focus();\n    }\n\n\n    async function toggleTodoCompleted(id, completed) {\n        await updateTodo(id, { completed });\n    }\n\n    // --- Event Listeners ---\n\n    addTodoForm.addEventListener('submit', (event) => {\n        event.preventDefault(); // Prevent default form submission\n        const title = newTodoTitleInput.value.trim();\n        if (title) {\n            addTodo(title);\n        }\n    });\n\n    // Initial load of todos\n    fetchTodos();\n});",
+        "language": "javascript",
+        "created_at": "2025-12-16T07:57:37.548Z",
+        "updated_at": "2025-12-16T07:57:37.548Z"
+      },
+      {
+        "id": "22d965f9-30a7-45f0-afd5-6e5bce68b4d1",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/index.css",
+        "content": "@tailwind base;\n@tailwind components;\n@tailwind utilities;",
+        "language": "css",
+        "created_at": "2025-12-16T08:11:05.320Z",
+        "updated_at": "2025-12-16T08:11:05.320Z"
+      },
+      {
+        "id": "bc0272c5-723f-496f-a978-7f652089d3f7",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "index.html",
+        "content": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>React App</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>",
+        "language": "html",
+        "created_at": "2025-12-16T08:11:05.325Z",
+        "updated_at": "2025-12-16T08:11:05.325Z"
+      },
+      {
+        "id": "9da5dc18-3b02-4e61-ae52-9f21e528688f",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/App.css",
+        "content": "/* This file is now empty and can be safely deleted or ignored.\n   All styling is handled by Tailwind CSS. */",
+        "language": "css",
+        "created_at": "2025-12-16T08:11:05.323Z",
+        "updated_at": "2025-12-16T08:26:52.862Z"
+      },
+      {
+        "id": "74d85116-2e1f-4e9c-bc6e-46338696f7b8",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/main.tsx",
+        "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:11:05.314Z",
+        "updated_at": "2025-12-16T08:26:52.867Z"
+      },
+      {
+        "id": "b21362e1-17f1-416d-b0f2-0776dffb0497",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "tailwind.config.js",
+        "content": "/** @type {import('tailwindcss').Config} */\nexport default {\n  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],\n  theme: {\n    extend: {},\n  },\n  plugins: [],\n};",
+        "language": "javascript",
+        "created_at": "2025-12-16T08:11:05.334Z",
+        "updated_at": "2025-12-16T08:11:05.334Z"
+      },
+      {
+        "id": "2269b5f7-b284-4285-91aa-d237c4fc2a0d",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "tsconfig.json",
+        "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"useDefineForClassFields\": true,\n    \"lib\": [\n      \"ES2020\",\n      \"DOM\",\n      \"DOM.Iterable\"\n    ],\n    \"module\": \"ESNext\",\n    \"skipLibCheck\": true,\n    \"moduleResolution\": \"bundler\",\n    \"allowImportingTsExtensions\": true,\n    \"resolveJsonModule\": true,\n    \"isolatedModules\": true,\n    \"noEmit\": true,\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"noUnusedLocals\": true,\n    \"noUnusedParameters\": true,\n    \"noFallthroughCasesInSwitch\": true\n  },\n  \"include\": [\n    \"src\"\n  ],\n  \"references\": [\n    {\n      \"path\": \"./tsconfig.node.json\"\n    }\n  ]\n}",
+        "language": "json",
+        "created_at": "2025-12-16T08:11:05.338Z",
+        "updated_at": "2025-12-16T08:11:05.338Z"
+      },
+      {
+        "id": "f2fc31eb-f859-4225-b7ac-a6cac0a8764b",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "vite.config.ts",
+        "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n});",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:11:05.342Z",
+        "updated_at": "2025-12-16T08:11:05.342Z"
+      },
+      {
+        "id": "ccde09c9-ecb4-404b-902c-d82061c4ec73",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/types/product.ts",
+        "content": "export interface Product {\n  id: string;\n  name: string;\n  description: string;\n  price: number;\n  imageUrl: string;\n  // Add more properties as needed, e.g., category, stock, etc.\n}",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:14:08.903Z",
+        "updated_at": "2025-12-16T08:14:08.903Z"
+      },
+      {
+        "id": "e0825039-e681-477e-9feb-388bff3a8f5b",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/data/products.ts",
+        "content": "import { Product } from '../types/product';\n\nexport const mockProducts: Product[] = [\n  {\n    id: 'prod-001',\n    name: 'Elegant Smartwatch',\n    description: 'A stylish smartwatch with advanced health tracking and notifications. Perfect for everyday wear.',\n    price: 199.99,\n    imageUrl: 'https://via.placeholder.com/300x300/1e293b/e2e8f0?text=Smartwatch',\n  },\n  {\n    id: 'prod-002',\n    name: 'Wireless Noise-Cancelling Headphones',\n    description: 'Immerse yourself in pure sound with these comfortable, noise-cancelling headphones. Long-lasting battery.',\n    price: 249.99,\n    imageUrl: 'https://via.placeholder.com/300x300/1e293b/e2e8f0?text=Headphones',\n  },\n  {\n    id: 'prod-003',\n    name: 'Portable Bluetooth Speaker',\n    description: 'Compact and powerful, this speaker delivers rich audio wherever you go. Waterproof design.',\n    price: 79.99,\n    imageUrl: 'https://via.placeholder.com/300x300/1e293b/e2e8f0?text=Speaker',\n  },\n];\n\n// For now, let's just feature the first product on the main page.\nexport const featuredProduct: Product = mockProducts[0];",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:14:08.907Z",
+        "updated_at": "2025-12-16T08:14:08.907Z"
+      },
+      {
+        "id": "c6c121b7-1f53-49f7-a97f-e67761483c6b",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/components/ProductCard.tsx",
+        "content": "import React from 'react';\nimport { Product } from '../types/product';\n\ninterface ProductCardProps {\n  product: Product;\n  onAddToCart: (productId: string) => void;\n}\n\nconst ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {\n  return (\n    <div className=\"bg-slate-800 rounded-lg shadow-xl overflow-hidden max-w-sm mx-auto\">\n      <img\n        src={product.imageUrl}\n        alt={product.name}\n        className=\"w-full h-64 object-cover\"\n      />\n      <div className=\"p-6 space-y-4\">\n        <h2 className=\"text-2xl font-bold text-white\">{product.name}</h2>\n        <p className=\"text-slate-400 text-sm\">{product.description}</p>\n        <div className=\"flex items-center justify-between mt-4\">\n          <span className=\"text-3xl font-extrabold text-blue-400\">\n            ${product.price.toFixed(2)}\n          </span>\n          <button\n            onClick={() => onAddToCart(product.id)}\n            className=\"px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors\"\n          >\n            Add to Cart\n          </button>\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default ProductCard;",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:14:08.910Z",
+        "updated_at": "2025-12-16T08:14:08.910Z"
+      },
+      {
+        "id": "55edb9da-d136-4181-a6f1-bcb793b58487",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "package.json",
+        "content": "{\n  \"name\": \"react-app\",\n  \"private\": true,\n  \"version\": \"0.0.1\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.2.0\",\n    \"react-dom\": \"^18.2.0\",\n    \"react-router-dom\": \"^6.22.3\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^18.2.0\",\n    \"@types/react-dom\": \"^18.2.0\",\n    \"@vitejs/plugin-react\": \"^4.0.0\",\n    \"autoprefixer\": \"^10.4.14\",\n    \"postcss\": \"^8.4.24\",\n    \"tailwindcss\": \"^3.3.2\",\n    \"typescript\": \"^5.0.0\",\n    \"vite\": \"^4.3.9\"\n  }\n}",
+        "language": "json",
+        "created_at": "2025-12-16T08:11:05.329Z",
+        "updated_at": "2025-12-16T08:26:52.832Z"
+      },
+      {
+        "id": "901babba-4845-45fc-836e-5310a4fa2d4b",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/components/Login.tsx",
+        "content": "import React, { useState } from 'react';\nimport { Link, useNavigate } from 'react-router-dom';\n\ninterface LoginProps {\n  onLoginSuccess: () => void;\n}\n\nconst Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const navigate = useNavigate();\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    // Basic validation\n    if (!email || !password) {\n      alert('Please enter both email and password.');\n      return;\n    }\n\n    // In a real app, you'd send these credentials to a backend for authentication\n    console.log('Attempting to log in with:', { email, password });\n\n    // Simulate a successful login\n    setTimeout(() => {\n      alert('Login successful! Redirecting to home...');\n      onLoginSuccess();\n      navigate('/'); // Redirect to the home page after successful login\n    }, 1000);\n  };\n\n  return (\n    <div className=\"min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 p-4\">\n      <div className=\"bg-slate-800 p-8 rounded-lg shadow-xl w-full max-w-md\">\n        <h2 className=\"text-3xl font-bold text-white text-center mb-6\">Login</h2>\n        <form onSubmit={handleSubmit} className=\"space-y-5\">\n          <div>\n            <label htmlFor=\"email\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Email\n            </label>\n            <input\n              type=\"email\"\n              id=\"email\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"your@example.com\"\n              value={email}\n              onChange={(e) => setEmail(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"password\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Password\n            </label>\n            <input\n              type=\"password\"\n              id=\"password\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"********\"\n              value={password}\n              onChange={(e) => setPassword(e.target.value)}\n              required\n            />\n          </div>\n          <button\n            type=\"submit\"\n            className=\"w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800\"\n          >\n            Log In\n          </button>\n        </form>\n        <p className=\"text-center text-slate-400 mt-6\">\n          Don't have an account?{' '}\n          <Link to=\"/register\" className=\"text-blue-400 hover:underline\">\n            Register here\n          </Link>\n        </p>\n      </div>\n    </div>\n  );\n};\n\nexport default Login;",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:26:52.839Z",
+        "updated_at": "2025-12-16T08:26:52.839Z"
+      },
+      {
+        "id": "82380c47-0b47-4eb2-8646-2f971075ba65",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/components/Register.tsx",
+        "content": "import React, { useState } from 'react';\nimport { Link, useNavigate } from 'react-router-dom';\n\ninterface RegisterProps {\n  onRegisterSuccess: () => void;\n}\n\nconst Register: React.FC<RegisterProps> = ({ onRegisterSuccess }) => {\n  const [username, setUsername] = useState('');\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const [confirmPassword, setConfirmPassword] = useState('');\n  const navigate = useNavigate();\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n\n    if (!username || !email || !password || !confirmPassword) {\n      alert('Please fill in all fields.');\n      return;\n    }\n    if (password !== confirmPassword) {\n      alert('Passwords do not match.');\n      return;\n    }\n\n    // In a real app, you'd send this data to a backend for user registration\n    console.log('Attempting to register with:', { username, email, password });\n\n    // Simulate a successful registration\n    setTimeout(() => {\n      alert('Registration successful! Please log in.');\n      onRegisterSuccess(); // This might not be needed if we always redirect to login after register\n      navigate('/login'); // Redirect to login page after successful registration\n    }, 1000);\n  };\n\n  return (\n    <div className=\"min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 p-4\">\n      <div className=\"bg-slate-800 p-8 rounded-lg shadow-xl w-full max-w-md\">\n        <h2 className=\"text-3xl font-bold text-white text-center mb-6\">Register</h2>\n        <form onSubmit={handleSubmit} className=\"space-y-5\">\n          <div>\n            <label htmlFor=\"username\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Username\n            </label>\n            <input\n              type=\"text\"\n              id=\"username\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"Your username\"\n              value={username}\n              onChange={(e) => setUsername(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"email\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Email\n            </label>\n            <input\n              type=\"email\"\n              id=\"email\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"your@example.com\"\n              value={email}\n              onChange={(e) => setEmail(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"password\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Password\n            </label>\n            <input\n              type=\"password\"\n              id=\"password\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"********\"\n              value={password}\n              onChange={(e) => setPassword(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"confirmPassword\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Confirm Password\n            </label>\n            <input\n              type=\"password\"\n              id=\"confirmPassword\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"********\"\n              value={confirmPassword}\n              onChange={(e) => setConfirmPassword(e.target.value)}\n              required\n            />\n          </div>\n          <button\n            type=\"submit\"\n            className=\"w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800\"\n          >\n            Register\n          </button>\n        </form>\n        <p className=\"text-center text-slate-400 mt-6\">\n          Already have an account?{' '}\n          <Link to=\"/login\" className=\"text-blue-400 hover:underline\">\n            Login here\n          </Link>\n        </p>\n      </div>\n    </div>\n  );\n};\n\nexport default Register;",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:26:52.843Z",
+        "updated_at": "2025-12-16T08:26:52.843Z"
+      },
+      {
+        "id": "905b47d7-35e6-477c-a21e-3355074582c2",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/components/Navbar.tsx",
+        "content": "import React from 'react';\nimport { Link } from 'react-router-dom';\n\ninterface NavbarProps {\n  isAuthenticated: boolean;\n  onLogout: () => void;\n}\n\nconst Navbar: React.FC<NavbarProps> = ({ isAuthenticated, onLogout }) => {\n  return (\n    <nav className=\"bg-slate-900 p-4 shadow-lg\">\n      <div className=\"container mx-auto flex justify-between items-center\">\n        <Link to=\"/\" className=\"text-white text-2xl font-bold\">\n          My Shop\n        </Link>\n        <div className=\"space-x-4\">\n          <Link to=\"/\" className=\"text-slate-300 hover:text-white transition-colors\">\n            Home\n          </Link>\n          {isAuthenticated ? (\n            <button\n              onClick={onLogout}\n              className=\"px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors\"\n            >\n              Logout\n            </button>\n          ) : (\n            <>\n              <Link to=\"/login\" className=\"px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors\">\n                Login\n              </Link>\n              <Link to=\"/register\" className=\"px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors\">\n                Register\n              </Link>\n            </>\n          )}\n        </div>\n      </div>\n    </nav>\n  );\n};\n\nexport default Navbar;",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:26:52.848Z",
+        "updated_at": "2025-12-16T08:26:52.848Z"
+      },
+      {
+        "id": "ecc0d192-b452-4e0b-bdf4-2c2a51c98812",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/pages/Home.tsx",
+        "content": "import React, { useState } from 'react';\nimport ProductCard from '../components/ProductCard';\nimport { featuredProduct } from '../data/products';\n\nconst Home: React.FC = () => {\n  const [cartItemCount, setCartItemCount] = useState(0);\n\n  const handleAddToCart = (productId: string) => {\n    console.log(`Product ${productId} added to cart.`);\n    setCartItemCount((prevCount) => prevCount + 1);\n    // In a real application, you would manage a more complex cart state (e.g., list of items, quantities)\n    // and potentially show a toast notification.\n  };\n\n  return (\n    <div className=\"flex flex-col items-center justify-center p-4 min-h-[calc(100vh-64px)]\"> {/* Adjust min-height based on navbar height */}\n      <header className=\"mb-8 text-center\">\n        <h1 className=\"text-5xl font-extrabold text-white mb-2\">\n          Our Featured Product\n        </h1>\n        <p className=\"text-slate-400 text-lg\">\n          Explore our latest innovation.\n        </p>\n        {cartItemCount > 0 && (\n          <p className=\"text-green-400 mt-4 text-xl\">\n            Items in cart: {cartItemCount}\n          </p>\n        )}\n      </header>\n      <main>\n        <ProductCard product={featuredProduct} onAddToCart={handleAddToCart} />\n      </main>\n    </div>\n  );\n};\n\nexport default Home;",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:26:52.852Z",
+        "updated_at": "2025-12-16T08:26:52.852Z"
+      },
+      {
+        "id": "fa8f2fdd-0e62-4bb1-baca-b018faeadd3b",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "path": "src/App.tsx",
+        "content": "import { useState } from 'react';\nimport { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';\nimport Navbar from './components/Navbar';\nimport Login from './components/Login';\nimport Register from './components/Register';\nimport Home from './pages/Home'; // Renamed from App's previous content\n\n// Removed './App.css' as it was empty and Tailwind is used for styling\n\nfunction App() {\n  const [isAuthenticated, setIsAuthenticated] = useState(false); // Simulate authentication state\n\n  const handleLoginSuccess = () => {\n    setIsAuthenticated(true);\n    // Optionally store token/user info in localStorage\n  };\n\n  const handleRegisterSuccess = () => {\n    // After successful registration, you might want to automatically log them in or redirect to login.\n    // For now, we just acknowledge it. The Register component redirects to login.\n  };\n\n  const handleLogout = () => {\n    setIsAuthenticated(false);\n    // Clear any stored tokens/user info\n    alert('Logged out successfully!');\n  };\n\n  return (\n    <Router>\n      <div className=\"min-h-screen bg-gradient-to-br from-slate-900 to-slate-800\">\n        <Navbar isAuthenticated={isAuthenticated} onLogout={handleLogout} />\n        <Routes>\n          <Route\n            path=\"/login\"\n            element={isAuthenticated ? <Navigate to=\"/\" /> : <Login onLoginSuccess={handleLoginSuccess} />}\n          />\n          <Route\n            path=\"/register\"\n            element={isAuthenticated ? <Navigate to=\"/\" /> : <Register onRegisterSuccess={handleRegisterSuccess} />}\n          />\n          <Route\n            path=\"/\"\n            element={isAuthenticated ? <Home /> : <Navigate to=\"/login\" />}\n          />\n          {/* Add a 404 route if desired */}\n          {/* <Route path=\"*\" element={<NotFound />} /> */}\n        </Routes>\n      </div>\n    </Router>\n  );\n}\n\nexport default App;",
+        "language": "typescript",
+        "created_at": "2025-12-16T08:11:05.310Z",
+        "updated_at": "2025-12-16T08:26:52.856Z"
+      },
+      {
+        "id": "516f3ca1-67e0-4e94-88c4-591cece5de07",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "client/src/App.tsx",
+        "content": "import { useState, useEffect } from 'react';\n\ninterface Todo {\n  id: number;\n  title: string;\n  completed: boolean;\n}\n\nfunction App() {\n  const [todos, setTodos] = useState<Todo[]>([]);\n  const [newTodo, setNewTodo] = useState('');\n\n  useEffect(() => {\n    fetch('/api/todos')\n      .then(res => res.json())\n      .then(setTodos);\n  }, []);\n\n  const addTodo = async () => {\n    if (!newTodo.trim()) return;\n    const res = await fetch('/api/todos', {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ title: newTodo })\n    });\n    const todo = await res.json();\n    setTodos([...todos, todo]);\n    setNewTodo('');\n  };\n\n  const toggleTodo = async (id: number) => {\n    const todo = todos.find(t => t.id === id);\n    if (!todo) return;\n    await fetch(`/api/todos/${id}`, {\n      method: 'PATCH',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ completed: !todo.completed })\n    });\n    setTodos(todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t));\n  };\n\n  return (\n    <div className=\"min-h-screen bg-slate-900 p-8\">\n      <div className=\"max-w-md mx-auto\">\n        <h1 className=\"text-3xl font-bold text-white mb-6\">Todo App</h1>\n        <div className=\"flex gap-2 mb-4\">\n          <input\n            value={newTodo}\n            onChange={(e) => setNewTodo(e.target.value)}\n            onKeyPress={(e) => e.key === 'Enter' && addTodo()}\n            placeholder=\"Add a todo...\"\n            className=\"flex-1 px-4 py-2 rounded-lg bg-slate-800 text-white border border-slate-700\"\n          />\n          <button\n            onClick={addTodo}\n            className=\"px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700\"\n          >\n            Add\n          </button>\n        </div>\n        <ul className=\"space-y-2\">\n          {todos.map(todo => (\n            <li\n              key={todo.id}\n              onClick={() => toggleTodo(todo.id)}\n              className={`p-3 rounded-lg cursor-pointer transition-colors ${\n                todo.completed\n                  ? 'bg-green-900/30 text-green-400 line-through'\n                  : 'bg-slate-800 text-white hover:bg-slate-700'\n              }`}\n            >\n              {todo.title}\n            </li>\n          ))}\n        </ul>\n      </div>\n    </div>\n  );\n}\n\nexport default App;",
+        "language": "typescript",
+        "created_at": "2025-12-16T10:08:10.165Z",
+        "updated_at": "2025-12-16T10:08:10.165Z"
+      },
+      {
+        "id": "59dec7c8-07c5-499c-8761-22c00758d036",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "package.json",
+        "content": "{\n  \"name\": \"fullstack-app\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"dev\": \"concurrently \\\"npm run dev:server\\\" \\\"npm run dev:client\\\"\",\n    \"dev:server\": \"tsx watch server/index.ts\",\n    \"dev:client\": \"cd client && npm run dev\"\n  },\n  \"dependencies\": {\n    \"bcryptjs\": \"^2.4.3\",\n    \"express\": \"^4.18.2\",\n    \"jsonwebtoken\": \"^9.0.2\"\n  },\n  \"devDependencies\": {\n    \"@types/bcryptjs\": \"^2.4.2\",\n    \"@types/express\": \"^4.17.17\",\n    \"@types/jsonwebtoken\": \"^9.0.2\",\n    \"@types/node\": \"^20.4.2\",\n    \"concurrently\": \"^8.2.0\",\n    \"tsx\": \"^3.12.7\",\n    \"typescript\": \"^5.1.6\"\n  }\n}",
+        "language": "json",
+        "created_at": "2025-12-16T10:08:10.170Z",
+        "updated_at": "2025-12-16T10:09:10.894Z"
+      },
+      {
+        "id": "7338f345-bef6-4b83-8a3b-720e2ce6517e",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "server/types.ts",
+        "content": "// server/types.ts\n\nexport interface User {\n  id: number;\n  username: string;\n  passwordHash: string;\n}\n\nexport interface Todo {\n  id: number;\n  title: string;\n  completed: boolean;\n  userId: number; // Link todo to a user\n}\n\n// Extend the Express Request type to include the user property\ndeclare global {\n  namespace Express {\n    interface Request {\n      user?: {\n        id: number;\n        username: string;\n      };\n    }\n  }\n}",
+        "language": "typescript",
+        "created_at": "2025-12-16T10:09:10.902Z",
+        "updated_at": "2025-12-16T10:09:10.902Z"
+      },
+      {
+        "id": "0ca981be-67c0-42fb-94a8-251cdb6d7531",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "server/authMiddleware.ts",
+        "content": "// server/authMiddleware.ts\nimport { Request, Response, NextFunction } from 'express';\nimport jwt from 'jsonwebtoken';\n\nconst JWT_SECRET = process.env.JWT_SECRET || 'supersecretjwtkey'; // Use environment variable in production!\n\nexport const authMiddleware = (req: Request, res: Response, next: NextFunction) => {\n  const authHeader = req.headers.authorization;\n\n  if (!authHeader) {\n    return res.status(401).json({ message: 'No token provided' });\n  }\n\n  const token = authHeader.split(' ')[1]; // Expects \"Bearer TOKEN\"\n\n  if (!token) {\n    return res.status(401).json({ message: 'Token format is \"Bearer TOKEN\"' });\n  }\n\n  try {\n    const decoded = jwt.verify(token, JWT_SECRET) as { id: number; username: string };\n    req.user = decoded; // Attach user info to the request\n    next();\n  } catch (error) {\n    console.error('JWT verification error:', error);\n    return res.status(403).json({ message: 'Invalid or expired token' });\n  }\n};",
+        "language": "typescript",
+        "created_at": "2025-12-16T10:09:10.905Z",
+        "updated_at": "2025-12-16T10:09:10.905Z"
+      },
+      {
+        "id": "8e86e023-a5e1-458d-8cac-904a70e40dfe",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "server/index.ts",
+        "content": "import express from 'express';\nimport bcrypt from 'bcryptjs';\nimport jwt from 'jsonwebtoken';\nimport { User, Todo } from './types';\nimport { authMiddleware } from './authMiddleware';\n\nconst app = express();\napp.use(express.json());\n\nconst JWT_SECRET = process.env.JWT_SECRET || 'supersecretjwtkey'; // Use environment variable in production!\n\n// In-memory \"database\" for users and todos\nlet users: User[] = [];\nlet todos: Todo[] = [\n  { id: 1, title: 'Learn TypeScript', completed: true, userId: 0 }, // userId 0 for a default user if needed, or remove\n  { id: 2, title: 'Build a full-stack app', completed: false, userId: 0 }\n];\nlet nextTodoId = todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;\nlet nextUserId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;\n\n\n// --- Authentication Routes ---\n\napp.post('/api/register', async (req, res) => {\n  const { username, password } = req.body;\n\n  if (!username || !password) {\n    return res.status(400).json({ message: 'Username and password are required' });\n  }\n\n  if (users.some(u => u.username === username)) {\n    return res.status(409).json({ message: 'Username already exists' });\n  }\n\n  const passwordHash = await bcrypt.hash(password, 10);\n  const newUser: User = {\n    id: nextUserId++,\n    username,\n    passwordHash\n  };\n  users.push(newUser);\n\n  res.status(201).json({ message: 'User registered successfully', user: { id: newUser.id, username: newUser.username } });\n});\n\napp.post('/api/login', async (req, res) => {\n  const { username, password } = req.body;\n\n  if (!username || !password) {\n    return res.status(400).json({ message: 'Username and password are required' });\n  }\n\n  const user = users.find(u => u.username === username);\n  if (!user) {\n    return res.status(401).json({ message: 'Invalid credentials' });\n  }\n\n  const isPasswordValid = await bcrypt.compare(password, user.passwordHash);\n  if (!isPasswordValid) {\n    return res.status(401).json({ message: 'Invalid credentials' });\n  }\n\n  const token = jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, { expiresIn: '1h' });\n  res.json({ message: 'Logged in successfully', token, user: { id: user.id, username: user.username } });\n});\n\n\n// --- Protected Todo Routes ---\n// All routes below this point will require authentication\n\napp.get('/api/todos', authMiddleware, (req, res) => {\n  // Return todos only for the authenticated user\n  const userTodos = todos.filter(t => t.userId === req.user?.id);\n  res.json(userTodos);\n});\n\napp.post('/api/todos', authMiddleware, (req, res) => {\n  const { title } = req.body;\n  if (!title) {\n    return res.status(400).json({ message: 'Title is required' });\n  }\n  const todo: Todo = {\n    id: nextTodoId++,\n    title,\n    completed: false,\n    userId: req.user!.id // Assign todo to the authenticated user\n  };\n  todos.push(todo);\n  res.status(201).json(todo);\n});\n\napp.patch('/api/todos/:id', authMiddleware, (req, res) => {\n  const id = parseInt(req.params.id);\n  const todo = todos.find(t => t.id === id && t.userId === req.user?.id); // Ensure user owns the todo\n  if (!todo) {\n    return res.status(404).json({ error: 'Todo not found or not authorized' });\n  }\n  Object.assign(todo, req.body);\n  res.json(todo);\n});\n\napp.delete('/api/todos/:id', authMiddleware, (req, res) => {\n  const initialLength = todos.length;\n  todos = todos.filter(t => t.id !== parseInt(req.params.id) || t.userId !== req.user?.id); // Filter out only if user owns it\n  if (todos.length === initialLength) {\n    // If length hasn't changed, it means the todo wasn't found or wasn't owned by the user\n    return res.status(404).json({ error: 'Todo not found or not authorized' });\n  }\n  res.status(204).send();\n});\n\napp.listen(3001, () => console.log('Server running on port 3001'));",
+        "language": "typescript",
+        "created_at": "2025-12-16T10:08:10.168Z",
+        "updated_at": "2025-12-16T10:09:10.909Z"
+      },
+      {
+        "id": "892daa64-ede5-44fc-be35-d8983263557e",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "client/src/context/AuthContext.tsx",
+        "content": "// client/src/context/AuthContext.tsx\nimport React, { createContext, useState, useEffect, ReactNode } from 'react';\n\ninterface AuthUser {\n  id: number;\n  username: string;\n}\n\ninterface AuthContextType {\n  user: AuthUser | null;\n  token: string | null;\n  login: (username: string, password: string) => Promise<boolean>;\n  register: (username: string, password: string) => Promise<boolean>;\n  logout: () => void;\n  isLoading: boolean;\n  error: string | null;\n}\n\nexport const AuthContext = createContext<AuthContextType | undefined>(undefined);\n\ninterface AuthProviderProps {\n  children: ReactNode;\n}\n\nexport const AuthProvider = ({ children }: AuthProviderProps) => {\n  const [user, setUser] = useState<AuthUser | null>(null);\n  const [token, setToken] = useState<string | null>(null);\n  const [isLoading, setIsLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n\n  useEffect(() => {\n    const storedToken = localStorage.getItem('token');\n    const storedUser = localStorage.getItem('user');\n    if (storedToken && storedUser) {\n      try {\n        setToken(storedToken);\n        setUser(JSON.parse(storedUser));\n      } catch (e) {\n        console.error(\"Failed to parse stored user data:\", e);\n        localStorage.removeItem('token');\n        localStorage.removeItem('user');\n      }\n    }\n    setIsLoading(false);\n  }, []);\n\n  const handleAuthResponse = async (response: Response) => {\n    const data = await response.json();\n    if (response.ok) {\n      setError(null);\n      if (data.token && data.user) {\n        setToken(data.token);\n        setUser(data.user);\n        localStorage.setItem('token', data.token);\n        localStorage.setItem('user', JSON.stringify(data.user));\n      }\n      return true;\n    } else {\n      setError(data.message || 'Authentication failed');\n      return false;\n    }\n  };\n\n  const login = async (username: string, password: string) => {\n    setIsLoading(true);\n    setError(null);\n    try {\n      const res = await fetch('/api/login', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ username, password })\n      });\n      return await handleAuthResponse(res);\n    } catch (err) {\n      setError('Network error during login');\n      return false;\n    } finally {\n      setIsLoading(false);\n    }\n  };\n\n  const register = async (username: string, password: string) => {\n    setIsLoading(true);\n    setError(null);\n    try {\n      const res = await fetch('/api/register', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ username, password })\n      });\n      // Registration doesn't return a token, so we need to log in after\n      if (res.ok) {\n        setError(null);\n        alert('Registration successful! Please log in.');\n        return true;\n      } else {\n        const data = await res.json();\n        setError(data.message || 'Registration failed');\n        return false;\n      }\n    } catch (err) {\n      setError('Network error during registration');\n      return false;\n    } finally {\n      setIsLoading(false);\n    }\n  };\n\n  const logout = () => {\n    setToken(null);\n    setUser(null);\n    localStorage.removeItem('token');\n    localStorage.removeItem('user');\n    setError(null);\n  };\n\n  return (\n    <AuthContext.Provider value={{ user, token, login, register, logout, isLoading, error }}>\n      {children}\n    </AuthContext.Provider>\n  );\n};",
+        "language": "typescript",
+        "created_at": "2025-12-16T10:09:10.913Z",
+        "updated_at": "2025-12-16T10:09:10.913Z"
+      },
+      {
+        "id": "e9e4276f-9842-4cb4-a6cc-842b003f6940",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "client/src/hooks/useAuth.ts",
+        "content": "// client/src/hooks/useAuth.ts\nimport { useContext } from 'react';\nimport { AuthContext } from '../context/AuthContext';\n\nexport const useAuth = () => {\n  const context = useContext(AuthContext);\n  if (context === undefined) {\n    throw new Error('useAuth must be used within an AuthProvider');\n  }\n  return context;\n};",
+        "language": "typescript",
+        "created_at": "2025-12-16T10:09:10.916Z",
+        "updated_at": "2025-12-16T10:09:10.916Z"
+      },
+      {
+        "id": "ac45b33c-87a3-4e34-8869-258840ad5638",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "path": "client/src/components/AuthForm.tsx",
+        "content": "// client/src/components/AuthForm.tsx\nimport React, { useState } from 'react';\nimport { useAuth } from '../hooks/useAuth';\n\nconst AuthForm: React.FC = () => {\n  const [username, setUsername] = useState('');\n  const [password, setPassword] = useState('');\n  const [isRegistering, setIsRegistering] = useState(false);\n  const { login, register, isLoading, error } = useAuth();\n\n  const handleSubmit = async (e: React.FormEvent) => {\n    e.preventDefault();\n    if (isRegistering) {\n      const success = await register(username, password);\n      if (success) {\n        // After successful registration, switch to login form\n        setIsRegistering(false);\n      }\n    } else {\n      await login(username, password);\n    }\n  };\n\n  return (\n    <div className=\"min-h-screen bg-slate-900 p-8 flex items-center justify-center\">\n      <div className=\"max-w-md w-full bg-slate-800 rounded-lg shadow-xl p-8\">\n        <h2 className=\"text-3xl font-bold text-white mb-6 text-center\">\n          {isRegistering ? 'Register' : 'Login'}\n        </h2>\n        <form onSubmit={handleSubmit} className=\"space-y-4\">\n          <div>\n            <input\n              type=\"text\"\n              placeholder=\"Username\"\n              value={username}\n              onChange={(e) => setUsername(e.target.value)}\n              className=\"w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              required\n            />\n          </div>\n          <div>\n            <input\n              type=\"password\"\n              placeholder=\"Password\"\n              value={password}\n              onChange={(e) => setPassword(e.target.value)}\n              className=\"w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              required\n            />\n          </div>\n          {error && <p className=\"text-red-400 text-center\">{error}</p>}\n          <button\n            type=\"submit\"\n            className=\"w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold transition-colors disabled:opacity-50\"\n            disabled={isLoading}\n          >\n            {isLoading ? 'Processing...' : (isRegistering ? 'Register' : 'Login')}\n          </button>\n        </form>\n        <p className=\"text-center text-slate-400 mt-6\">\n          {isRegistering ? 'Already have an account?' : 'Don\\'t have an account?'}\n          <button\n            onClick={() => {\n              setIsRegistering(!isRegistering);\n              setUsername('');\n              setPassword('');\n            }}\n            className=\"text-blue-400 hover:underline ml-2\"\n            disabled={isLoading}\n          >\n            {isRegistering ? 'Login here' : 'Register here'}\n          </button>\n        </p>\n      </div>\n    </div>\n  );\n};\n\nexport default AuthForm;",
+        "language": "typescript",
+        "created_at": "2025-12-16T10:09:10.920Z",
+        "updated_at": "2025-12-16T10:09:10.920Z"
+      }
+    ],
+    "chat_sessions": [
+      {
+        "id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "project_id": "0c91edbc-cd4b-4c43-aa97-4d370f1bc6df",
+        "created_at": "2025-12-15T17:59:27.821Z"
+      },
+      {
+        "id": "44460f33-fb4e-4e8c-a663-aa94a4c75473",
+        "project_id": "b7b65c5d-08d2-4fe4-9773-7fa14981a3eb",
+        "created_at": "2025-12-16T08:11:05.345Z"
+      },
+      {
+        "id": "91ee6bd2-53a4-45e3-bafd-48a672f94803",
+        "project_id": "2cf8b9e7-153f-41f4-a189-de3c1e7256d7",
+        "created_at": "2025-12-16T10:08:10.172Z"
+      }
+    ],
+    "chat_messages": [
+      {
+        "id": "d67f9ac8-2a57-490f-b1ac-5e07a4cffd2b",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "user",
+        "content": "Create a simple Express.js REST API for a todo list with GET, POST, PUT, DELETE routes",
+        "metadata": null,
+        "created_at": "2025-12-16T06:05:16.387Z"
+      },
+      {
+        "id": "1885ef97-c659-4d3d-aac5-d26d0ace9cde",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "assistant",
+        "content": "### package.json\n\n```json\n{\n  \"name\": \"express-todo-api\",\n  \"version\": \"1.0.0\",\n  \"description\": \"A simple Express.js REST API for a todo list\",\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"start\": \"node dist/index.js\",\n    \"dev\": \"ts-node-dev --respawn --transpile-only src/index.ts\",\n    \"build\": \"tsc\",\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"express\": \"^4.19.2\"\n  },\n  \"devDependencies\": {\n    \"@types/express\": \"^4.17.21\",\n    \"@types/node\": \"^20.12.12\",\n    \"ts-node-dev\": \"^2.0.0\",\n    \"typescript\": \"^5.4.5\"\n  }\n}\n```\n\n### tsconfig.json\n\n```json\n{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"CommonJS\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./dist\",\n    \"esModuleInterop\": true,\n    \"forceConsistentCasingInFileNames\": true,\n    \"strict\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src/**/*.ts\"],\n  \"exclude\": [\"node_modules\"]\n}\n```\n\n### src/types.ts\n\n```typescript\nexport interface Todo {\n  id: number;\n  title: string;\n  completed: boolean;\n}\n```\n\n### src/index.ts\n\n```typescript\nimport express, { Request, Response } from 'express';\nimport { Todo } from './types';\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\n// Middleware to parse JSON bodies\napp.use(express.json());\n\n// In-memory data store for todos\nlet todos: Todo[] = [];\nlet nextId = 1;\n\n// GET all todos\napp.get('/todos', (req: Request, res: Response) => {\n  res.status(200).json(todos);\n});\n\n// GET a single todo by ID\napp.get('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const todo = todos.find(t => t.id === id);\n\n  if (todo) {\n    res.status(200).json(todo);\n  } else {\n    res.status(404).json({ message: 'Todo not found' });\n  }\n});\n\n// POST a new todo\napp.post('/todos', (req: Request, res: Response) => {\n  const { title } = req.body;\n\n  if (!title || typeof title !== 'string') {\n    return res.status(400).json({ message: 'Title is required and must be a string' });\n  }\n\n  const newTodo: Todo = {\n    id: nextId++,\n    title,\n    completed: false\n  };\n\n  todos.push(newTodo);\n  res.status(201).json(newTodo);\n});\n\n// PUT (update) an existing todo by ID\napp.put('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const { title, completed } = req.body;\n\n  const todoIndex = todos.findIndex(t => t.id === id);\n\n  if (todoIndex === -1) {\n    return res.status(404).json({ message: 'Todo not found' });\n  }\n\n  // Validate input\n  if (title !== undefined && typeof title !== 'string') {\n    return res.status(400).json({ message: 'Title must be a string if provided' });\n  }\n  if (completed !== undefined && typeof completed !== 'boolean') {\n    return res.status(400).json({ message: 'Completed must be a boolean if provided' });\n  }\n\n  // Update the todo\n  todos[todoIndex] = {\n    ...todos[todoIndex],\n    title: title !== undefined ? title : todos[todoIndex].title,\n    completed: completed !== undefined ? completed : todos[todoIndex].completed\n  };\n\n  res.status(200).json(todos[todoIndex]);\n});\n\n// DELETE a todo by ID\napp.delete('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const initialLength = todos.length;\n  todos = todos.filter(t => t.id !== id);\n\n  if (todos.length < initialLength) {\n    res.status(204).send(); // No content to send back, indicates success\n  } else {\n    res.status(404).json({ message: 'Todo not found' });\n  }\n});\n\n// Start the server\napp.listen(PORT, () => {\n  console.log(`Server is running on http://localhost:${PORT}`);\n});\n```",
+        "metadata": null,
+        "created_at": "2025-12-16T06:05:24.757Z"
+      },
+      {
+        "id": "7182958f-d3ab-439c-bf49-6ac200c3022d",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "user",
+        "content": "Create a Python script that prints Hello World",
+        "metadata": null,
+        "created_at": "2025-12-16T06:25:14.012Z"
+      },
+      {
+        "id": "de5d2d25-28dd-4936-b831-43ebe41e756e",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "assistant",
+        "content": "### hello.py\n\n```python\nprint(\"Hello World\")\n```",
+        "metadata": null,
+        "created_at": "2025-12-16T06:25:15.882Z"
+      },
+      {
+        "id": "d5fedee2-6b1e-41ec-ab48-9dcedfeab9df",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "user",
+        "content": "Create a Python script that prints Hello World",
+        "metadata": null,
+        "created_at": "2025-12-16T06:28:15.122Z"
+      },
+      {
+        "id": "e3726d59-41a8-44a4-ab27-00510ade5c7d",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "assistant",
+        "content": "### hello.py\n\n```python\nprint(\"Hello World\")\n```",
+        "metadata": null,
+        "created_at": "2025-12-16T06:28:17.103Z"
+      },
+      {
+        "id": "26391c02-d150-420f-98a9-fe4b9af61324",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "user",
+        "content": "Starting long-running loop (use Stop to cancel)",
+        "metadata": null,
+        "created_at": "2025-12-16T06:30:29.723Z"
+      },
+      {
+        "id": "0b29abaa-58db-49fc-ad1c-e09e56f1cc47",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "assistant",
+        "content": "### long_running_loop.py\n\n```python\nimport time\n\nprint(\"Starting long-running loop. Press Ctrl+C to stop.\")\n\ncounter = 0\ntry:\n    while True:\n        print(f\"Loop iteration: {counter}\")\n        counter += 1\n        time.sleep(1) # Wait for 1 second\nexcept KeyboardInterrupt:\n    print(\"\\nLoop stopped by user (Ctrl+C).\")\n```",
+        "metadata": null,
+        "created_at": "2025-12-16T06:30:33.499Z"
+      },
+      {
+        "id": "f28baaa8-1d6c-4945-9dfa-a40849fb8a4f",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "user",
+        "content": "i want to build an small app",
+        "metadata": null,
+        "created_at": "2025-12-16T07:57:12.680Z"
+      },
+      {
+        "id": "e07adc56-ee2a-4f03-b2ec-f532d20bf010",
+        "session_id": "af98a07a-617a-417f-b4b8-3cef888df03c",
+        "role": "assistant",
+        "content": "Okay, that's a great starting point! You currently have an Express.js REST API for a todo list, plus a couple of Python scripts.\n\nWhen you say \"I want to build a small app,\" it could mean many things. Given your existing Express.js API, a common next step for a \"small app\" would be to create a **simple web frontend** that interacts with this API. This would allow users to actually see and manage their todos through a browser.\n\nWould you like to build:\n\n1.  **A simple HTML/CSS/JavaScript frontend** that consumes your existing Express.js todo API? (This would make your todo list a complete, interactive web application.)\n2.  **A different kind of \"small app\"** (e.g., a command-line interface for your todo API, or something entirely different in Python/Node.js)?\n\nAssuming you want to build a simple web frontend for your existing todo API, here are the files you'd need. I'll also update your `src/index.ts` to serve these static files.\n\n### src/public/index.html\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Simple Todo App</title>\n    <link rel=\"stylesheet\" href=\"/style.css\">\n</head>\n<body>\n    <div class=\"container\">\n        <h1>My Todo List</h1>\n\n        <form id=\"add-todo-form\">\n            <input type=\"text\" id=\"new-todo-title\" placeholder=\"Add a new todo\" required>\n            <button type=\"submit\">Add Todo</button>\n        </form>\n\n        <ul id=\"todo-list\">\n            <!-- Todos will be loaded here by JavaScript -->\n        </ul>\n    </div>\n\n    <script src=\"/script.js\"></script>\n</body>\n</html>\n```\n\n### src/public/style.css\n\n```css\nbody {\n    font-family: Arial, sans-serif;\n    background-color: #f4f4f4;\n    margin: 0;\n    display: flex;\n    justify-content: center;\n    align-items: flex-start;\n    min-height: 100vh;\n    padding-top: 50px;\n}\n\n.container {\n    background-color: #fff;\n    padding: 30px;\n    border-radius: 8px;\n    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);\n    width: 100%;\n    max-width: 500px;\n}\n\nh1 {\n    text-align: center;\n    color: #333;\n    margin-bottom: 25px;\n}\n\n#add-todo-form {\n    display: flex;\n    margin-bottom: 20px;\n}\n\n#new-todo-title {\n    flex-grow: 1;\n    padding: 10px 15px;\n    border: 1px solid #ddd;\n    border-radius: 4px;\n    font-size: 16px;\n    margin-right: 10px;\n}\n\n#add-todo-form button {\n    padding: 10px 20px;\n    background-color: #007bff;\n    color: white;\n    border: none;\n    border-radius: 4px;\n    cursor: pointer;\n    font-size: 16px;\n}\n\n#add-todo-form button:hover {\n    background-color: #0056b3;\n}\n\n#todo-list {\n    list-style: none;\n    padding: 0;\n}\n\n#todo-list li {\n    background-color: #f9f9f9;\n    border: 1px solid #eee;\n    padding: 15px;\n    margin-bottom: 10px;\n    border-radius: 4px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    transition: background-color 0.2s ease;\n}\n\n#todo-list li.completed {\n    background-color: #e6ffe6;\n    text-decoration: line-through;\n    color: #888;\n}\n\n#todo-list li span {\n    flex-grow: 1;\n    margin-right: 10px;\n    cursor: pointer; /* To indicate it's clickable for toggle */\n}\n\n#todo-list li button {\n    background-color: #dc3545;\n    color: white;\n    border: none;\n    padding: 8px 12px;\n    border-radius: 4px;\n    cursor: pointer;\n    font-size: 14px;\n    margin-left: 5px;\n}\n\n#todo-list li button:hover {\n    background-color: #c82333;\n}\n\n#todo-list li .edit-input {\n    flex-grow: 1;\n    padding: 8px;\n    border: 1px solid #ddd;\n    border-radius: 4px;\n    font-size: 14px;\n    margin-right: 10px;\n}\n\n#todo-list li .edit-buttons button {\n    background-color: #28a745;\n    margin-left: 5px;\n}\n\n#todo-list li .edit-buttons button:hover {\n    background-color: #218838;\n}\n\n#todo-list li .edit-buttons button.cancel {\n    background-color: #6c757d;\n}\n#todo-list li .edit-buttons button.cancel:hover {\n    background-color: #5a6268;\n}\n\n```\n\n### src/public/script.js\n\n```javascript\ndocument.addEventListener('DOMContentLoaded', () => {\n    const todoList = document.getElementById('todo-list');\n    const addTodoForm = document.getElementById('add-todo-form');\n    const newTodoTitleInput = document.getElementById('new-todo-title');\n\n    const API_BASE_URL = '/todos'; // Our Express API endpoint\n\n    // --- Utility Functions ---\n\n    async function fetchTodos() {\n        try {\n            const response = await fetch(API_BASE_URL);\n            if (!response.ok) {\n                throw new Error(`HTTP error! status: ${response.status}`);\n            }\n            const todos = await response.json();\n            renderTodos(todos);\n        } catch (error) {\n            console.error('Error fetching todos:', error);\n            alert('Failed to load todos. Please try again.');\n        }\n    }\n\n    async function addTodo(title) {\n        try {\n            const response = await fetch(API_BASE_URL, {\n                method: 'POST',\n                headers: {\n                    'Content-Type': 'application/json',\n                },\n                body: JSON.stringify({ title }),\n            });\n            if (!response.ok) {\n                const errorData = await response.json();\n                throw new Error(errorData.message || `HTTP error! status: ${response.status}`);\n            }\n            newTodoTitleInput.value = ''; // Clear input\n            fetchTodos(); // Re-fetch and re-render all todos\n        } catch (error) {\n            console.error('Error adding todo:', error);\n            alert(`Failed to add todo: ${error.message}`);\n        }\n    }\n\n    async function updateTodo(id, updates) {\n        try {\n            const response = await fetch(`${API_BASE_URL}/${id}`, {\n                method: 'PUT',\n                headers: {\n                    'Content-Type': 'application/json',\n                },\n                body: JSON.stringify(updates),\n            });\n            if (!response.ok) {\n                const errorData = await response.json();\n                throw new Error(errorData.message || `HTTP error! status: ${response.status}`);\n            }\n            fetchTodos(); // Re-fetch and re-render all todos\n        } catch (error) {\n            console.error('Error updating todo:', error);\n            alert(`Failed to update todo: ${error.message}`);\n        }\n    }\n\n    async function deleteTodo(id) {\n        try {\n            const response = await fetch(`${API_BASE_URL}/${id}`, {\n                method: 'DELETE',\n            });\n            if (!response.ok && response.status !== 204) { // 204 No Content is a success for DELETE\n                const errorData = await response.json();\n                throw new Error(errorData.message || `HTTP error! status: ${response.status}`);\n            }\n            fetchTodos(); // Re-fetch and re-render all todos\n        } catch (error) {\n            console.error('Error deleting todo:', error);\n            alert(`Failed to delete todo: ${error.message}`);\n        }\n    }\n\n    // --- DOM Manipulation / Rendering ---\n\n    function renderTodos(todos) {\n        todoList.innerHTML = ''; // Clear existing list items\n        todos.forEach(todo => {\n            const listItem = document.createElement('li');\n            listItem.dataset.id = todo.id;\n            if (todo.completed) {\n                listItem.classList.add('completed');\n            }\n\n            const todoTitleSpan = document.createElement('span');\n            todoTitleSpan.textContent = todo.title;\n            todoTitleSpan.addEventListener('click', () => toggleTodoCompleted(todo.id, !todo.completed)); // Toggle on click\n\n            const deleteButton = document.createElement('button');\n            deleteButton.textContent = 'Delete';\n            deleteButton.addEventListener('click', () => deleteTodo(todo.id));\n\n            const editButton = document.createElement('button');\n            editButton.textContent = 'Edit';\n            editButton.style.backgroundColor = '#ffc107'; // Yellowish color for edit\n            editButton.style.color = '#333';\n            editButton.addEventListener('click', () => enableEditMode(listItem, todo.title));\n\n\n            listItem.append(todoTitleSpan, editButton, deleteButton);\n            todoList.appendChild(listItem);\n        });\n    }\n\n    function enableEditMode(listItem, currentTitle) {\n        const todoId = parseInt(listItem.dataset.id);\n        const originalSpan = listItem.querySelector('span');\n        const originalEditButton = listItem.querySelector('button:nth-of-type(1)'); // The edit button\n        const originalDeleteButton = listItem.querySelector('button:nth-of-type(2)'); // The delete button\n\n        const editInput = document.createElement('input');\n        editInput.type = 'text';\n        editInput.value = currentTitle;\n        editInput.classList.add('edit-input');\n\n        const saveButton = document.createElement('button');\n        saveButton.textContent = 'Save';\n        saveButton.classList.add('edit-buttons');\n        saveButton.addEventListener('click', async () => {\n            const newTitle = editInput.value.trim();\n            if (newTitle && newTitle !== currentTitle) {\n                await updateTodo(todoId, { title: newTitle });\n            } else {\n                // If title is empty or unchanged, just exit edit mode\n                fetchTodos(); // Re-render to revert\n            }\n        });\n\n        const cancelButton = document.createElement('button');\n        cancelButton.textContent = 'Cancel';\n        cancelButton.classList.add('edit-buttons', 'cancel');\n        cancelButton.addEventListener('click', () => fetchTodos()); // Re-render to revert to original state\n\n        // Replace original elements\n        listItem.replaceChild(editInput, originalSpan);\n        listItem.replaceChild(saveButton, originalEditButton);\n        listItem.replaceChild(cancelButton, originalDeleteButton);\n\n        editInput.focus();\n    }\n\n\n    async function toggleTodoCompleted(id, completed) {\n        await updateTodo(id, { completed });\n    }\n\n    // --- Event Listeners ---\n\n    addTodoForm.addEventListener('submit', (event) => {\n        event.preventDefault(); // Prevent default form submission\n        const title = newTodoTitleInput.value.trim();\n        if (title) {\n            addTodo(title);\n        }\n    });\n\n    // Initial load of todos\n    fetchTodos();\n});\n```\n\n### src/index.ts (MODIFIED)\n\n```typescript\nimport express, { Request, Response } from 'express';\nimport path from 'path'; // Import path module\nimport { Todo } from './types';\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\n// Middleware to parse JSON bodies\napp.use(express.json());\n\n// Serve static files from the 'src/public' directory\napp.use(express.static(path.join(__dirname, 'public')));\n\n// In-memory data store for todos\nlet todos: Todo[] = [];\nlet nextId = 1;\n\n// GET all todos\napp.get('/todos', (req: Request, res: Response) => {\n  res.status(200).json(todos);\n});\n\n// GET a single todo by ID\napp.get('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const todo = todos.find(t => t.id === id);\n\n  if (todo) {\n    res.status(200).json(todo);\n  } else {\n    res.status(404).json({ message: 'Todo not found' });\n  }\n});\n\n// POST a new todo\napp.post('/todos', (req: Request, res: Response) => {\n  const { title } = req.body;\n\n  if (!title || typeof title !== 'string') {\n    return res.status(400).json({ message: 'Title is required and must be a string' });\n  }\n\n  const newTodo: Todo = {\n    id: nextId++,\n    title,\n    completed: false\n  };\n\n  todos.push(newTodo);\n  res.status(201).json(newTodo);\n});\n\n// PUT (update) an existing todo by ID\napp.put('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const { title, completed } = req.body;\n\n  const todoIndex = todos.findIndex(t => t.id === id);\n\n  if (todoIndex === -1) {\n    return res.status(404).json({ message: 'Todo not found' });\n  }\n\n  // Validate input\n  if (title !== undefined && typeof title !== 'string') {\n    return res.status(400).json({ message: 'Title must be a string if provided' });\n  }\n  if (completed !== undefined && typeof completed !== 'boolean') {\n    return res.status(400).json({ message: 'Completed must be a boolean if provided' });\n  }\n\n  // Update the todo\n  todos[todoIndex] = {\n    ...todos[todoIndex],\n    title: title !== undefined ? title : todos[todoIndex].title,\n    completed: completed !== undefined ? completed : todos[todoIndex].completed\n  };\n\n  res.status(200).json(todos[todoIndex]);\n});\n\n// DELETE a todo by ID\napp.delete('/todos/:id', (req: Request, res: Response) => {\n  const id = parseInt(req.params.id);\n  const initialLength = todos.length;\n  todos = todos.filter(t => t.id !== id);\n\n  if (todos.length < initialLength) {\n    res.status(204).send(); // No content to send back, indicates success\n  } else {\n    res.status(404).json({ message: 'Todo not found' });\n  }\n});\n\n// Serve the index.html for any other requests (e.g., direct access to root)\napp.get('*', (req: Request, res: Response) => {\n    res.sendFile(path.join(__dirname, 'public', 'index.html'));\n});\n\n\n// Start the server\napp.listen(PORT, () => {\n  console.log(`Server is running on http://localhost:${PORT}`);\n  console.log(`Frontend accessible at http://localhost:${PORT}`);\n});\n```\n\n---\n\n**To run this small app:**\n\n1.  **Install dependencies:**\n    ```bash\n    npm install\n    ```\n2.  **Start the development server:**\n    ```bash\n    npm run dev\n    ```\n    (This will use `ts-node-dev` to automatically restart the server when you make changes to `src` files.)\n3.  Open your browser and navigate to `http://localhost:3000`.\n\nYou should now see a simple todo list web application where you can add, toggle (by clicking the title), edit, and delete todos!",
+        "metadata": null,
+        "created_at": "2025-12-16T07:57:37.524Z"
+      },
+      {
+        "id": "8306dfc6-6522-48b1-9dad-b7a3fad62c57",
+        "session_id": "44460f33-fb4e-4e8c-a663-aa94a4c75473",
+        "role": "user",
+        "content": "create a project for my shop product",
+        "metadata": null,
+        "created_at": "2025-12-16T08:13:51.417Z"
+      },
+      {
+        "id": "b5abba65-0344-4e85-a205-91f299fd1a5a",
+        "session_id": "44460f33-fb4e-4e8c-a663-aa94a4c75473",
+        "role": "assistant",
+        "content": "Here are the updated and new files for your shop product project. I've introduced a `ProductCard` component, mock product data, and a product type definition, then integrated them into `App.tsx`. I've also removed the empty `src/App.css` file as Tailwind CSS is sufficient for styling.\n\n### src/types/product.ts\n\n```typescript\nexport interface Product {\n  id: string;\n  name: string;\n  description: string;\n  price: number;\n  imageUrl: string;\n  // Add more properties as needed, e.g., category, stock, etc.\n}\n```\n\n### src/data/products.ts\n\n```typescript\nimport { Product } from '../types/product';\n\nexport const mockProducts: Product[] = [\n  {\n    id: 'prod-001',\n    name: 'Elegant Smartwatch',\n    description: 'A stylish smartwatch with advanced health tracking and notifications. Perfect for everyday wear.',\n    price: 199.99,\n    imageUrl: 'https://via.placeholder.com/300x300/1e293b/e2e8f0?text=Smartwatch',\n  },\n  {\n    id: 'prod-002',\n    name: 'Wireless Noise-Cancelling Headphones',\n    description: 'Immerse yourself in pure sound with these comfortable, noise-cancelling headphones. Long-lasting battery.',\n    price: 249.99,\n    imageUrl: 'https://via.placeholder.com/300x300/1e293b/e2e8f0?text=Headphones',\n  },\n  {\n    id: 'prod-003',\n    name: 'Portable Bluetooth Speaker',\n    description: 'Compact and powerful, this speaker delivers rich audio wherever you go. Waterproof design.',\n    price: 79.99,\n    imageUrl: 'https://via.placeholder.com/300x300/1e293b/e2e8f0?text=Speaker',\n  },\n];\n\n// For now, let's just feature the first product on the main page.\nexport const featuredProduct: Product = mockProducts[0];\n```\n\n### src/components/ProductCard.tsx\n\n```typescript\nimport React from 'react';\nimport { Product } from '../types/product';\n\ninterface ProductCardProps {\n  product: Product;\n  onAddToCart: (productId: string) => void;\n}\n\nconst ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {\n  return (\n    <div className=\"bg-slate-800 rounded-lg shadow-xl overflow-hidden max-w-sm mx-auto\">\n      <img\n        src={product.imageUrl}\n        alt={product.name}\n        className=\"w-full h-64 object-cover\"\n      />\n      <div className=\"p-6 space-y-4\">\n        <h2 className=\"text-2xl font-bold text-white\">{product.name}</h2>\n        <p className=\"text-slate-400 text-sm\">{product.description}</p>\n        <div className=\"flex items-center justify-between mt-4\">\n          <span className=\"text-3xl font-extrabold text-blue-400\">\n            ${product.price.toFixed(2)}\n          </span>\n          <button\n            onClick={() => onAddToCart(product.id)}\n            className=\"px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors\"\n          >\n            Add to Cart\n          </button>\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default ProductCard;\n```\n\n### src/App.tsx\n\n```typescript\nimport { useState } from 'react';\nimport ProductCard from './components/ProductCard';\nimport { featuredProduct } from './data/products';\n// Removed './App.css' as it was empty and Tailwind is used for styling\n\nfunction App() {\n  const [cartItemCount, setCartItemCount] = useState(0);\n\n  const handleAddToCart = (productId: string) => {\n    console.log(`Product ${productId} added to cart.`);\n    setCartItemCount((prevCount) => prevCount + 1);\n    // In a real application, you would manage a more complex cart state (e.g., list of items, quantities)\n    // and potentially show a toast notification.\n  };\n\n  return (\n    <div className=\"min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col items-center justify-center p-4\">\n      <header className=\"mb-8 text-center\">\n        <h1 className=\"text-5xl font-extrabold text-white mb-2\">\n          Our Featured Product\n        </h1>\n        <p className=\"text-slate-400 text-lg\">\n          Explore our latest innovation.\n        </p>\n        {cartItemCount > 0 && (\n          <p className=\"text-green-400 mt-4 text-xl\">\n            Items in cart: {cartItemCount}\n          </p>\n        )}\n      </header>\n      <main>\n        <ProductCard product={featuredProduct} onAddToCart={handleAddToCart} />\n      </main>\n    </div>\n  );\n}\n\nexport default App;\n```",
+        "metadata": null,
+        "created_at": "2025-12-16T08:14:08.897Z"
+      },
+      {
+        "id": "90929287-0a8b-46ae-a7b3-ed241d8bbc78",
+        "session_id": "44460f33-fb4e-4e8c-a663-aa94a4c75473",
+        "role": "user",
+        "content": "login screen and otehr screen are ready to test?",
+        "metadata": null,
+        "created_at": "2025-12-16T08:20:57.735Z"
+      },
+      {
+        "id": "e92ebe94-4adc-4dae-8664-849d8623eb47",
+        "session_id": "44460f33-fb4e-4e8c-a663-aa94a4c75473",
+        "role": "assistant",
+        "content": "Based on the current project files, a login screen and other navigation screens are **not yet implemented or ready to test**.\n\nHere's what the current project provides:\n\n1.  **A basic React application setup:** Using Vite, React, and TypeScript.\n2.  **Tailwind CSS integration:** For styling.\n3.  **Product data structures:** Defined in `src/types/product.ts` and mock data in `src/data/products.ts`.\n4.  **A `ProductCard` component:** (`src/components/ProductCard.tsx`) to display individual product information.\n5.  **A main `App` component:** (`src/App.tsx`) that displays a single featured product using the `ProductCard` and includes a very basic cart item count state.\n\nTo implement a login screen and \"other screens,\" you would typically need:\n\n*   **Routing:** A library like `react-router-dom` to navigate between different views (e.g., `/login`, `/products`, `/cart`).\n*   **Login component:** A dedicated React component for the login form.\n*   **Authentication logic:** State management for user authentication status, handling login requests, etc.\n*   **Additional screen components:** Components for a product listing page, a cart page, a product detail page, etc.\n\nIf you'd like to add these features, please let me know, and I can help you start building them!",
+        "metadata": null,
+        "created_at": "2025-12-16T08:21:02.879Z"
+      },
+      {
+        "id": "7e1a20a5-6c5b-4d93-9a17-1726b41515bf",
+        "session_id": "44460f33-fb4e-4e8c-a663-aa94a4c75473",
+        "role": "user",
+        "content": "Create a login screen and registration screen for this React app",
+        "metadata": null,
+        "created_at": "2025-12-16T08:26:25.961Z"
+      },
+      {
+        "id": "20dc2ae7-307e-4e5c-9115-ad9cf2dc708f",
+        "session_id": "44460f33-fb4e-4e8c-a663-aa94a4c75473",
+        "role": "assistant",
+        "content": "Okay, let's add login and registration screens, along with routing, to your project.\n\nThis involves:\n\n1.  **Installing `react-router-dom`**: For navigation between pages.\n2.  **Creating `Login` and `Register` components**: For the forms.\n3.  **Creating a `Home` component**: To display the product content, which will be a protected route.\n4.  **Creating a `Navbar` component**: For site navigation.\n5.  **Updating `App.tsx`**: To handle routing and basic authentication state.\n6.  **Removing `src/App.css`**: As it's empty and Tailwind CSS is used.\n\nHere are the updated and new files:\n\n### package.json\n\n```json\n{\n  \"name\": \"react-app\",\n  \"private\": true,\n  \"version\": \"0.0.1\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.2.0\",\n    \"react-dom\": \"^18.2.0\",\n    \"react-router-dom\": \"^6.22.3\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^18.2.0\",\n    \"@types/react-dom\": \"^18.2.0\",\n    \"@vitejs/plugin-react\": \"^4.0.0\",\n    \"autoprefixer\": \"^10.4.14\",\n    \"postcss\": \"^8.4.24\",\n    \"tailwindcss\": \"^3.3.2\",\n    \"typescript\": \"^5.0.0\",\n    \"vite\": \"^4.3.9\"\n  }\n}\n```\n\n### src/components/Login.tsx\n\n```typescript\nimport React, { useState } from 'react';\nimport { Link, useNavigate } from 'react-router-dom';\n\ninterface LoginProps {\n  onLoginSuccess: () => void;\n}\n\nconst Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const navigate = useNavigate();\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    // Basic validation\n    if (!email || !password) {\n      alert('Please enter both email and password.');\n      return;\n    }\n\n    // In a real app, you'd send these credentials to a backend for authentication\n    console.log('Attempting to log in with:', { email, password });\n\n    // Simulate a successful login\n    setTimeout(() => {\n      alert('Login successful! Redirecting to home...');\n      onLoginSuccess();\n      navigate('/'); // Redirect to the home page after successful login\n    }, 1000);\n  };\n\n  return (\n    <div className=\"min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 p-4\">\n      <div className=\"bg-slate-800 p-8 rounded-lg shadow-xl w-full max-w-md\">\n        <h2 className=\"text-3xl font-bold text-white text-center mb-6\">Login</h2>\n        <form onSubmit={handleSubmit} className=\"space-y-5\">\n          <div>\n            <label htmlFor=\"email\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Email\n            </label>\n            <input\n              type=\"email\"\n              id=\"email\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"your@example.com\"\n              value={email}\n              onChange={(e) => setEmail(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"password\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Password\n            </label>\n            <input\n              type=\"password\"\n              id=\"password\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"********\"\n              value={password}\n              onChange={(e) => setPassword(e.target.value)}\n              required\n            />\n          </div>\n          <button\n            type=\"submit\"\n            className=\"w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800\"\n          >\n            Log In\n          </button>\n        </form>\n        <p className=\"text-center text-slate-400 mt-6\">\n          Don't have an account?{' '}\n          <Link to=\"/register\" className=\"text-blue-400 hover:underline\">\n            Register here\n          </Link>\n        </p>\n      </div>\n    </div>\n  );\n};\n\nexport default Login;\n```\n\n### src/components/Register.tsx\n\n```typescript\nimport React, { useState } from 'react';\nimport { Link, useNavigate } from 'react-router-dom';\n\ninterface RegisterProps {\n  onRegisterSuccess: () => void;\n}\n\nconst Register: React.FC<RegisterProps> = ({ onRegisterSuccess }) => {\n  const [username, setUsername] = useState('');\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const [confirmPassword, setConfirmPassword] = useState('');\n  const navigate = useNavigate();\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n\n    if (!username || !email || !password || !confirmPassword) {\n      alert('Please fill in all fields.');\n      return;\n    }\n    if (password !== confirmPassword) {\n      alert('Passwords do not match.');\n      return;\n    }\n\n    // In a real app, you'd send this data to a backend for user registration\n    console.log('Attempting to register with:', { username, email, password });\n\n    // Simulate a successful registration\n    setTimeout(() => {\n      alert('Registration successful! Please log in.');\n      onRegisterSuccess(); // This might not be needed if we always redirect to login after register\n      navigate('/login'); // Redirect to login page after successful registration\n    }, 1000);\n  };\n\n  return (\n    <div className=\"min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 p-4\">\n      <div className=\"bg-slate-800 p-8 rounded-lg shadow-xl w-full max-w-md\">\n        <h2 className=\"text-3xl font-bold text-white text-center mb-6\">Register</h2>\n        <form onSubmit={handleSubmit} className=\"space-y-5\">\n          <div>\n            <label htmlFor=\"username\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Username\n            </label>\n            <input\n              type=\"text\"\n              id=\"username\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"Your username\"\n              value={username}\n              onChange={(e) => setUsername(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"email\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Email\n            </label>\n            <input\n              type=\"email\"\n              id=\"email\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"your@example.com\"\n              value={email}\n              onChange={(e) => setEmail(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"password\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Password\n            </label>\n            <input\n              type=\"password\"\n              id=\"password\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"********\"\n              value={password}\n              onChange={(e) => setPassword(e.target.value)}\n              required\n            />\n          </div>\n          <div>\n            <label htmlFor=\"confirmPassword\" className=\"block text-slate-300 text-sm font-medium mb-2\">\n              Confirm Password\n            </label>\n            <input\n              type=\"password\"\n              id=\"confirmPassword\"\n              className=\"w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              placeholder=\"********\"\n              value={confirmPassword}\n              onChange={(e) => setConfirmPassword(e.target.value)}\n              required\n            />\n          </div>\n          <button\n            type=\"submit\"\n            className=\"w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800\"\n          >\n            Register\n          </button>\n        </form>\n        <p className=\"text-center text-slate-400 mt-6\">\n          Already have an account?{' '}\n          <Link to=\"/login\" className=\"text-blue-400 hover:underline\">\n            Login here\n          </Link>\n        </p>\n      </div>\n    </div>\n  );\n};\n\nexport default Register;\n```\n\n### src/components/Navbar.tsx\n\n```typescript\nimport React from 'react';\nimport { Link } from 'react-router-dom';\n\ninterface NavbarProps {\n  isAuthenticated: boolean;\n  onLogout: () => void;\n}\n\nconst Navbar: React.FC<NavbarProps> = ({ isAuthenticated, onLogout }) => {\n  return (\n    <nav className=\"bg-slate-900 p-4 shadow-lg\">\n      <div className=\"container mx-auto flex justify-between items-center\">\n        <Link to=\"/\" className=\"text-white text-2xl font-bold\">\n          My Shop\n        </Link>\n        <div className=\"space-x-4\">\n          <Link to=\"/\" className=\"text-slate-300 hover:text-white transition-colors\">\n            Home\n          </Link>\n          {isAuthenticated ? (\n            <button\n              onClick={onLogout}\n              className=\"px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors\"\n            >\n              Logout\n            </button>\n          ) : (\n            <>\n              <Link to=\"/login\" className=\"px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors\">\n                Login\n              </Link>\n              <Link to=\"/register\" className=\"px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors\">\n                Register\n              </Link>\n            </>\n          )}\n        </div>\n      </div>\n    </nav>\n  );\n};\n\nexport default Navbar;\n```\n\n### src/pages/Home.tsx\n\n```typescript\nimport React, { useState } from 'react';\nimport ProductCard from '../components/ProductCard';\nimport { featuredProduct } from '../data/products';\n\nconst Home: React.FC = () => {\n  const [cartItemCount, setCartItemCount] = useState(0);\n\n  const handleAddToCart = (productId: string) => {\n    console.log(`Product ${productId} added to cart.`);\n    setCartItemCount((prevCount) => prevCount + 1);\n    // In a real application, you would manage a more complex cart state (e.g., list of items, quantities)\n    // and potentially show a toast notification.\n  };\n\n  return (\n    <div className=\"flex flex-col items-center justify-center p-4 min-h-[calc(100vh-64px)]\"> {/* Adjust min-height based on navbar height */}\n      <header className=\"mb-8 text-center\">\n        <h1 className=\"text-5xl font-extrabold text-white mb-2\">\n          Our Featured Product\n        </h1>\n        <p className=\"text-slate-400 text-lg\">\n          Explore our latest innovation.\n        </p>\n        {cartItemCount > 0 && (\n          <p className=\"text-green-400 mt-4 text-xl\">\n            Items in cart: {cartItemCount}\n          </p>\n        )}\n      </header>\n      <main>\n        <ProductCard product={featuredProduct} onAddToCart={handleAddToCart} />\n      </main>\n    </div>\n  );\n};\n\nexport default Home;\n```\n\n### src/App.tsx\n\n```typescript\nimport { useState } from 'react';\nimport { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';\nimport Navbar from './components/Navbar';\nimport Login from './components/Login';\nimport Register from './components/Register';\nimport Home from './pages/Home'; // Renamed from App's previous content\n\n// Removed './App.css' as it was empty and Tailwind is used for styling\n\nfunction App() {\n  const [isAuthenticated, setIsAuthenticated] = useState(false); // Simulate authentication state\n\n  const handleLoginSuccess = () => {\n    setIsAuthenticated(true);\n    // Optionally store token/user info in localStorage\n  };\n\n  const handleRegisterSuccess = () => {\n    // After successful registration, you might want to automatically log them in or redirect to login.\n    // For now, we just acknowledge it. The Register component redirects to login.\n  };\n\n  const handleLogout = () => {\n    setIsAuthenticated(false);\n    // Clear any stored tokens/user info\n    alert('Logged out successfully!');\n  };\n\n  return (\n    <Router>\n      <div className=\"min-h-screen bg-gradient-to-br from-slate-900 to-slate-800\">\n        <Navbar isAuthenticated={isAuthenticated} onLogout={handleLogout} />\n        <Routes>\n          <Route\n            path=\"/login\"\n            element={isAuthenticated ? <Navigate to=\"/\" /> : <Login onLoginSuccess={handleLoginSuccess} />}\n          />\n          <Route\n            path=\"/register\"\n            element={isAuthenticated ? <Navigate to=\"/\" /> : <Register onRegisterSuccess={handleRegisterSuccess} />}\n          />\n          <Route\n            path=\"/\"\n            element={isAuthenticated ? <Home /> : <Navigate to=\"/login\" />}\n          />\n          {/* Add a 404 route if desired */}\n          {/* <Route path=\"*\" element={<NotFound />} /> */}\n        </Routes>\n      </div>\n    </Router>\n  );\n}\n\nexport default App;\n```\n\n### src/App.css\n\n```\n/* This file is now empty and can be safely deleted or ignored.\n   All styling is handled by Tailwind CSS. */\n```\n\n### src/main.tsx\n\n```typescript\nimport React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n```\n\n**To test this:**\n\n1.  **Install new dependencies:**\n    ```bash\n    npm install react-router-dom\n    # or\n    yarn add react-router-dom\n    ```\n2.  **Run the development server:**\n    ```bash\n    npm run dev\n    # or\n    yarn dev\n    ```\n3.  **Navigate your browser to `http://localhost:5173` (or whatever port Vite uses).**\n\n**You will observe:**\n\n*   You will be automatically redirected to the `/login` page because you are not yet authenticated.\n*   From the login page, you can:\n    *   Enter any email/password (e.g., `test@example.com`/`password`) and click \"Log In\". This will simulate a successful login and redirect you to the home page (`/`).\n    *   Click \"Register here\" to go to the registration page.\n*   From the registration page, you can:\n    *   Fill out the details (e.g., `user1`/`user1@example.com`/`pass123`/`pass123`) and click \"Register\". This will simulate a successful registration and redirect you to the login page (`/login`).\n*   Once logged in, you will see the \"Our Featured Product\" screen. The Navbar will show a \"Logout\" button.\n*   Clicking \"Logout\" will log you out and redirect you back to the login page.\n*   Trying to navigate directly to `/` when not logged in will redirect you to `/login`.\n*   Trying to navigate to `/login` or `/register` when already logged in will redirect you to `/`.\n\nThis setup provides a basic but functional authentication flow with protected routes. Remember, the authentication logic here is simulated; a real application would involve API calls to a backend.",
+        "metadata": null,
+        "created_at": "2025-12-16T08:26:52.823Z"
+      },
+      {
+        "id": "1756279c-9510-400c-ba65-c7aa1d0c073f",
+        "session_id": "91ee6bd2-53a4-45e3-bafd-48a672f94803",
+        "role": "user",
+        "content": "i want to create login page for user",
+        "metadata": null,
+        "created_at": "2025-12-16T10:08:39.172Z"
+      },
+      {
+        "id": "90293955-89e4-42e1-ae6e-82a0296712d7",
+        "session_id": "91ee6bd2-53a4-45e3-bafd-48a672f94803",
+        "role": "assistant",
+        "content": "Okay, I will add user authentication (registration, login, JWT-based protection) to your full-stack application.\n\nHere's a summary of the changes:\n\n**Server-side:**\n*   New dependencies: `bcryptjs` (for password hashing) and `jsonwebtoken` (for JWTs).\n*   `server/types.ts`: Defines `User` and `Todo` interfaces.\n*   `server/authMiddleware.ts`: Middleware to verify JWTs and attach the authenticated user to the request.\n*   `server/index.ts`:\n    *   Adds in-memory `users` array (for demonstration, a real app would use a database).\n    *   Implements `/api/register` endpoint to create new users.\n    *   Implements `/api/login` endpoint to authenticate users and issue JWTs.\n    *   Applies `authMiddleware` to all `/api/todos` routes.\n    *   Modifies todo operations to be user-specific (each user sees and manages only their own todos).\n\n**Client-side:**\n*   `client/src/context/AuthContext.tsx`: Manages user authentication state, stores/retrieves JWT from `localStorage`, and provides login/register/logout functions.\n*   `client/src/hooks/useAuth.ts`: A custom hook to easily consume the `AuthContext`.\n*   `client/src/components/AuthForm.tsx`: A new component for the login/registration UI.\n*   `client/src/components/TodoList.tsx`: The original todo list logic, extracted into its own component.\n*   `client/src/App.tsx`: Now acts as a wrapper, using `AuthContext` to conditionally render either the `AuthForm` or the `TodoList` component. All `fetch` requests are updated to include the `Authorization` header.\n\n---\n\n### package.json\n\n```json\n{\n  \"name\": \"fullstack-app\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"dev\": \"concurrently \\\"npm run dev:server\\\" \\\"npm run dev:client\\\"\",\n    \"dev:server\": \"tsx watch server/index.ts\",\n    \"dev:client\": \"cd client && npm run dev\"\n  },\n  \"dependencies\": {\n    \"bcryptjs\": \"^2.4.3\",\n    \"express\": \"^4.18.2\",\n    \"jsonwebtoken\": \"^9.0.2\"\n  },\n  \"devDependencies\": {\n    \"@types/bcryptjs\": \"^2.4.2\",\n    \"@types/express\": \"^4.17.17\",\n    \"@types/jsonwebtoken\": \"^9.0.2\",\n    \"@types/node\": \"^20.4.2\",\n    \"concurrently\": \"^8.2.0\",\n    \"tsx\": \"^3.12.7\",\n    \"typescript\": \"^5.1.6\"\n  }\n}\n```\n\n### server/types.ts\n\n```typescript\n// server/types.ts\n\nexport interface User {\n  id: number;\n  username: string;\n  passwordHash: string;\n}\n\nexport interface Todo {\n  id: number;\n  title: string;\n  completed: boolean;\n  userId: number; // Link todo to a user\n}\n\n// Extend the Express Request type to include the user property\ndeclare global {\n  namespace Express {\n    interface Request {\n      user?: {\n        id: number;\n        username: string;\n      };\n    }\n  }\n}\n```\n\n### server/authMiddleware.ts\n\n```typescript\n// server/authMiddleware.ts\nimport { Request, Response, NextFunction } from 'express';\nimport jwt from 'jsonwebtoken';\n\nconst JWT_SECRET = process.env.JWT_SECRET || 'supersecretjwtkey'; // Use environment variable in production!\n\nexport const authMiddleware = (req: Request, res: Response, next: NextFunction) => {\n  const authHeader = req.headers.authorization;\n\n  if (!authHeader) {\n    return res.status(401).json({ message: 'No token provided' });\n  }\n\n  const token = authHeader.split(' ')[1]; // Expects \"Bearer TOKEN\"\n\n  if (!token) {\n    return res.status(401).json({ message: 'Token format is \"Bearer TOKEN\"' });\n  }\n\n  try {\n    const decoded = jwt.verify(token, JWT_SECRET) as { id: number; username: string };\n    req.user = decoded; // Attach user info to the request\n    next();\n  } catch (error) {\n    console.error('JWT verification error:', error);\n    return res.status(403).json({ message: 'Invalid or expired token' });\n  }\n};\n```\n\n### server/index.ts\n\n```typescript\nimport express from 'express';\nimport bcrypt from 'bcryptjs';\nimport jwt from 'jsonwebtoken';\nimport { User, Todo } from './types';\nimport { authMiddleware } from './authMiddleware';\n\nconst app = express();\napp.use(express.json());\n\nconst JWT_SECRET = process.env.JWT_SECRET || 'supersecretjwtkey'; // Use environment variable in production!\n\n// In-memory \"database\" for users and todos\nlet users: User[] = [];\nlet todos: Todo[] = [\n  { id: 1, title: 'Learn TypeScript', completed: true, userId: 0 }, // userId 0 for a default user if needed, or remove\n  { id: 2, title: 'Build a full-stack app', completed: false, userId: 0 }\n];\nlet nextTodoId = todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;\nlet nextUserId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;\n\n\n// --- Authentication Routes ---\n\napp.post('/api/register', async (req, res) => {\n  const { username, password } = req.body;\n\n  if (!username || !password) {\n    return res.status(400).json({ message: 'Username and password are required' });\n  }\n\n  if (users.some(u => u.username === username)) {\n    return res.status(409).json({ message: 'Username already exists' });\n  }\n\n  const passwordHash = await bcrypt.hash(password, 10);\n  const newUser: User = {\n    id: nextUserId++,\n    username,\n    passwordHash\n  };\n  users.push(newUser);\n\n  res.status(201).json({ message: 'User registered successfully', user: { id: newUser.id, username: newUser.username } });\n});\n\napp.post('/api/login', async (req, res) => {\n  const { username, password } = req.body;\n\n  if (!username || !password) {\n    return res.status(400).json({ message: 'Username and password are required' });\n  }\n\n  const user = users.find(u => u.username === username);\n  if (!user) {\n    return res.status(401).json({ message: 'Invalid credentials' });\n  }\n\n  const isPasswordValid = await bcrypt.compare(password, user.passwordHash);\n  if (!isPasswordValid) {\n    return res.status(401).json({ message: 'Invalid credentials' });\n  }\n\n  const token = jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, { expiresIn: '1h' });\n  res.json({ message: 'Logged in successfully', token, user: { id: user.id, username: user.username } });\n});\n\n\n// --- Protected Todo Routes ---\n// All routes below this point will require authentication\n\napp.get('/api/todos', authMiddleware, (req, res) => {\n  // Return todos only for the authenticated user\n  const userTodos = todos.filter(t => t.userId === req.user?.id);\n  res.json(userTodos);\n});\n\napp.post('/api/todos', authMiddleware, (req, res) => {\n  const { title } = req.body;\n  if (!title) {\n    return res.status(400).json({ message: 'Title is required' });\n  }\n  const todo: Todo = {\n    id: nextTodoId++,\n    title,\n    completed: false,\n    userId: req.user!.id // Assign todo to the authenticated user\n  };\n  todos.push(todo);\n  res.status(201).json(todo);\n});\n\napp.patch('/api/todos/:id', authMiddleware, (req, res) => {\n  const id = parseInt(req.params.id);\n  const todo = todos.find(t => t.id === id && t.userId === req.user?.id); // Ensure user owns the todo\n  if (!todo) {\n    return res.status(404).json({ error: 'Todo not found or not authorized' });\n  }\n  Object.assign(todo, req.body);\n  res.json(todo);\n});\n\napp.delete('/api/todos/:id', authMiddleware, (req, res) => {\n  const initialLength = todos.length;\n  todos = todos.filter(t => t.id !== parseInt(req.params.id) || t.userId !== req.user?.id); // Filter out only if user owns it\n  if (todos.length === initialLength) {\n    // If length hasn't changed, it means the todo wasn't found or wasn't owned by the user\n    return res.status(404).json({ error: 'Todo not found or not authorized' });\n  }\n  res.status(204).send();\n});\n\napp.listen(3001, () => console.log('Server running on port 3001'));\n```\n\n### client/src/context/AuthContext.tsx\n\n```typescript\n// client/src/context/AuthContext.tsx\nimport React, { createContext, useState, useEffect, ReactNode } from 'react';\n\ninterface AuthUser {\n  id: number;\n  username: string;\n}\n\ninterface AuthContextType {\n  user: AuthUser | null;\n  token: string | null;\n  login: (username: string, password: string) => Promise<boolean>;\n  register: (username: string, password: string) => Promise<boolean>;\n  logout: () => void;\n  isLoading: boolean;\n  error: string | null;\n}\n\nexport const AuthContext = createContext<AuthContextType | undefined>(undefined);\n\ninterface AuthProviderProps {\n  children: ReactNode;\n}\n\nexport const AuthProvider = ({ children }: AuthProviderProps) => {\n  const [user, setUser] = useState<AuthUser | null>(null);\n  const [token, setToken] = useState<string | null>(null);\n  const [isLoading, setIsLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n\n  useEffect(() => {\n    const storedToken = localStorage.getItem('token');\n    const storedUser = localStorage.getItem('user');\n    if (storedToken && storedUser) {\n      try {\n        setToken(storedToken);\n        setUser(JSON.parse(storedUser));\n      } catch (e) {\n        console.error(\"Failed to parse stored user data:\", e);\n        localStorage.removeItem('token');\n        localStorage.removeItem('user');\n      }\n    }\n    setIsLoading(false);\n  }, []);\n\n  const handleAuthResponse = async (response: Response) => {\n    const data = await response.json();\n    if (response.ok) {\n      setError(null);\n      if (data.token && data.user) {\n        setToken(data.token);\n        setUser(data.user);\n        localStorage.setItem('token', data.token);\n        localStorage.setItem('user', JSON.stringify(data.user));\n      }\n      return true;\n    } else {\n      setError(data.message || 'Authentication failed');\n      return false;\n    }\n  };\n\n  const login = async (username: string, password: string) => {\n    setIsLoading(true);\n    setError(null);\n    try {\n      const res = await fetch('/api/login', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ username, password })\n      });\n      return await handleAuthResponse(res);\n    } catch (err) {\n      setError('Network error during login');\n      return false;\n    } finally {\n      setIsLoading(false);\n    }\n  };\n\n  const register = async (username: string, password: string) => {\n    setIsLoading(true);\n    setError(null);\n    try {\n      const res = await fetch('/api/register', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ username, password })\n      });\n      // Registration doesn't return a token, so we need to log in after\n      if (res.ok) {\n        setError(null);\n        alert('Registration successful! Please log in.');\n        return true;\n      } else {\n        const data = await res.json();\n        setError(data.message || 'Registration failed');\n        return false;\n      }\n    } catch (err) {\n      setError('Network error during registration');\n      return false;\n    } finally {\n      setIsLoading(false);\n    }\n  };\n\n  const logout = () => {\n    setToken(null);\n    setUser(null);\n    localStorage.removeItem('token');\n    localStorage.removeItem('user');\n    setError(null);\n  };\n\n  return (\n    <AuthContext.Provider value={{ user, token, login, register, logout, isLoading, error }}>\n      {children}\n    </AuthContext.Provider>\n  );\n};\n```\n\n### client/src/hooks/useAuth.ts\n\n```typescript\n// client/src/hooks/useAuth.ts\nimport { useContext } from 'react';\nimport { AuthContext } from '../context/AuthContext';\n\nexport const useAuth = () => {\n  const context = useContext(AuthContext);\n  if (context === undefined) {\n    throw new Error('useAuth must be used within an AuthProvider');\n  }\n  return context;\n};\n```\n\n### client/src/components/AuthForm.tsx\n\n```typescript\n// client/src/components/AuthForm.tsx\nimport React, { useState } from 'react';\nimport { useAuth } from '../hooks/useAuth';\n\nconst AuthForm: React.FC = () => {\n  const [username, setUsername] = useState('');\n  const [password, setPassword] = useState('');\n  const [isRegistering, setIsRegistering] = useState(false);\n  const { login, register, isLoading, error } = useAuth();\n\n  const handleSubmit = async (e: React.FormEvent) => {\n    e.preventDefault();\n    if (isRegistering) {\n      const success = await register(username, password);\n      if (success) {\n        // After successful registration, switch to login form\n        setIsRegistering(false);\n      }\n    } else {\n      await login(username, password);\n    }\n  };\n\n  return (\n    <div className=\"min-h-screen bg-slate-900 p-8 flex items-center justify-center\">\n      <div className=\"max-w-md w-full bg-slate-800 rounded-lg shadow-xl p-8\">\n        <h2 className=\"text-3xl font-bold text-white mb-6 text-center\">\n          {isRegistering ? 'Register' : 'Login'}\n        </h2>\n        <form onSubmit={handleSubmit} className=\"space-y-4\">\n          <div>\n            <input\n              type=\"text\"\n              placeholder=\"Username\"\n              value={username}\n              onChange={(e) => setUsername(e.target.value)}\n              className=\"w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              required\n            />\n          </div>\n          <div>\n            <input\n              type=\"password\"\n              placeholder=\"Password\"\n              value={password}\n              onChange={(e) => setPassword(e.target.value)}\n              className=\"w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500\"\n              required\n            />\n          </div>\n          {error && <p className=\"text-red-400 text-center\">{error}</p>}\n          <button\n            type=\"submit\"\n            className=\"w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold transition-colors disabled:opacity-50\"\n            disabled={isLoading}\n          >\n            {isLoading ? 'Processing...' : (isRegistering ? 'Register' : 'Login')}\n          </button>\n        </form>\n        <p className=\"text-center text-slate-400 mt-6\">\n          {isRegistering ? 'Already have an account?' : 'Don\\'t have an account?'}\n          <button\n            onClick={() => {\n              setIsRegistering(!isRegistering);\n              setUsername('');\n              setPassword('');\n            }}\n            className=\"text-blue-400 hover:underline ml-2\"\n            disabled={isLoading}\n          >\n            {isRegistering ? 'Login here' : 'Register here'}\n          </button>\n        </p>\n      </div>\n    </div>\n  );\n};\n\nexport default AuthForm;\n```\n\n### client/src/components/TodoList.tsx\n\n```typescript\n// client/src/components/TodoList.tsx\nimport { useState, useEffect } from 'react';\nimport { useAuth } from '../hooks/useAuth';\n\ninterface Todo {\n  id: number;\n  title: string;\n  completed: boolean;\n}\n\nfunction TodoList() {\n  const { token, logout } = useAuth();\n  const [todos, setTodos] = useState<Todo[]>([]);\n  const [newTodo, setNewTodo] = useState('');\n  const [error, setError] = useState<string | null>(null);\n\n  const fetchTodos = async () => {\n    if (!token) return;\n    try {\n      const res = await fetch('/api/todos', {\n        headers: { 'Authorization': `Bearer ${token}` }\n      });\n      if (!res.ok) {\n        throw new Error('Failed to fetch todos');\n      }\n      const data = await res.json();\n      setTodos(data);\n      setError(null);\n    } catch (err: any) {\n      console.error(err);\n      setError(err.message || 'Error fetching todos');\n    }\n  };\n\n  useEffect(() => {\n    fetchTodos();\n  }, [token]); // Refetch when token changes (login/logout)\n\n  const addTodo = async () => {\n    if (!newTodo.trim()) return;\n    if (!token) return;\n\n    try {\n      const res = await fetch('/api/todos', {\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/json',\n          'Authorization': `Bearer ${token}`\n        },\n        body: JSON.stringify({ title: newTodo })\n      });\n      if (!res.ok) {\n        throw new Error('Failed to add todo');\n      }\n      const todo = await res.json();\n      setTodos([...todos, todo]);\n      setNewTodo('');\n      setError(null);\n    } catch (errError generating response: got status: UNAVAILABLE. {\"error\":{\"code\":503,\"message\":\"The model is overloaded. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
+        "metadata": null,
+        "created_at": "2025-12-16T10:09:10.874Z"
+      },
+      {
+        "id": "f1863699-6f4c-43b5-89f2-3fe34b5d8209",
+        "session_id": "91ee6bd2-53a4-45e3-bafd-48a672f94803",
+        "role": "user",
+        "content": "how to test login page?",
+        "metadata": null,
+        "created_at": "2025-12-16T10:09:35.535Z"
+      },
+      {
+        "id": "d0970eab-3e6e-4362-b8ed-ebeaaf6b1a47",
+        "session_id": "91ee6bd2-53a4-45e3-bafd-48a672f94803",
+        "role": "assistant",
+        "content": "To test the login page and the entire authentication flow, follow these steps:\n\n### 1. Install Dependencies\n\nFirst, ensure all dependencies for both the server and client are installed.\n\n**From the project root directory:**\n\n```bash\nnpm install\ncd client\nnpm install\ncd ..\n```\n\n### 2. Start the Server and Client\n\n**From the project root directory:**\n\n```bash\nnpm run dev\n```\n\nThis command will concurrently start the `server` on `http://localhost:3001` and the `client` (Vite dev server) on `http://localhost:5173` (or another available port).\n\n### 3. Access the Application\n\nOpen your web browser and navigate to:\n`http://localhost:5173`\n\nYou should see the `AuthForm` component, prompting you to either register or log in.\n\n### 4. Test Registration\n\n1.  **Click \"Register here\"**: If you are on the login form, click the \"Register here\" link at the bottom. The title should change to \"Register\".\n2.  **Enter a Username and Password**:\n    *   **Username**: `testuser`\n    *   **Password**: `password123`\n3.  **Click \"Register\"**:\n    *   You should see an `alert` message: \"Registration successful! Please log in.\"\n    *   After dismissing the alert, the form should automatically switch back to the \"Login\" view.\n    *   The username and password fields will be cleared.\n4.  **Test Duplicate Registration (Optional)**: Try registering with the same username again. You should receive an error message like \"Username already exists\".\n\n### 5. Test Login\n\n1.  **Ensure you are on the \"Login\" form.**\n2.  **Enter the registered credentials**:\n    *   **Username**: `testuser`\n    *   **Password**: `password123`\n3.  **Click \"Login\"**:\n    *   If successful, the login form should disappear, and you should now see the \"Todo App\" with the todo list.\n    *   You might initially see an empty list because this is a new user, and the todos are user-specific.\n    *   If you enter incorrect credentials, you should see an error message like \"Invalid credentials\".\n\n### 6. Test Todo Functionality (Post-Login)\n\n1.  **Add a new todo**: Type something into the input field (e.g., \"My first todo\") and click \"Add\". The todo should appear in the list.\n2.  **Toggle todo completion**: Click on a todo item. It should toggle its `completed` state (strike-through and color change).\n3.  **Delete a todo**: Click the \"X\" button next to a todo. It should be removed from the list.\n4.  **Refresh the page**: Refresh your browser. You should remain logged in, and your todos should still be visible, as the JWT is stored in `localStorage`.\n\n### 7. Test Logout\n\n1.  **Click the \"Logout\" button** at the top of the Todo App.\n2.  You should be redirected back to the `AuthForm` (login/register page).\n3.  **Refresh the page**: After logging out, refreshing the page should still show the `AuthForm`, confirming that the session was cleared from `localStorage`.\n\nThis comprehensive test plan covers the basic user authentication flow and ensures that protected resources (todos) are only accessible after successful login.",
+        "metadata": null,
+        "created_at": "2025-12-16T10:09:42.223Z"
+      }
+    ],
+    "architect_reviews": [
+      {
+        "id": "56df8c38-2899-45b2-ba0c-0a05ce5dc679",
+        "message_id": "1885ef97-c659-4d3d-aac5-d26d0ace9cde",
+        "score": 6,
+        "feedback": {
+          "security": {
+            "score": 5,
+            "feedback": "Basic input validation for `title` and `completed` is a good starting point to prevent some malformed data. However, the API lacks any authentication or authorization, meaning anyone can create, read, update, or delete todos. There's no use of security-enhancing middleware like Helmet (for setting various HTTP headers), CORS configuration beyond the default, or rate limiting. While `parseInt` on `req.params.id` is generally safe against injection, a more comprehensive approach to input sanitization and validation (e.g., using a library like Joi or Zod) would be beneficial."
+          },
+          "codeQuality": {
+            "score": 7,
+            "feedback": "The code is generally clean, readable, and well-structured for its size. TypeScript interfaces are correctly used, and variable names are descriptive. The use of `express.json()` middleware is appropriate. Basic input validation is present. A minor improvement could be adding the radix (e.g., `parseInt(req.params.id, 10)`) to `parseInt` calls for explicit base conversion, though JavaScript often defaults to base 10 for string-number conversions."
+          },
+          "performance": {
+            "score": 7,
+            "feedback": "For an in-memory application, performance is inherently fast for the operations defined. The use of `find`, `findIndex`, and `filter` on the `todos` array performs a linear search, which is efficient enough for small datasets but would become a performance bottleneck with a very large number of todos. Since there are no external database calls or complex computations, the current implementation doesn't introduce any explicit performance issues beyond the limitations of its in-memory nature and linear data access."
+          },
+          "bestPractices": {
+            "score": 6,
+            "feedback": "HTTP status codes are largely used correctly (200 OK, 201 Created, 204 No Content, 400 Bad Request, 404 Not Found). The project setup with `package.json` and `tsconfig.json` is standard for a TypeScript Express project, including dev scripts. However, all application logic is contained within a single `index.ts` file. For larger applications, separating routes, controllers, and services/repositories into distinct modules would be a best practice for better organization and scalability. The use of an in-memory data store is acceptable for a simple example but not for a production application."
+          },
+          "maintainability": {
+            "score": 6,
+            "feedback": "The code is straightforward and easy to understand as a standalone example. However, all routing and business logic reside in a single file (`index.ts`), which limits maintainability for a growing application. Extending this API with more features or entities would quickly lead to a monolithic file that is hard to navigate and test. The lack of a separate data access layer also makes it difficult to swap out the in-memory store for a persistent database without significant refactoring of the route handlers."
+          }
+        },
+        "suggestions": [
+          "Implement a persistent data store (e.g., PostgreSQL, MongoDB, SQLite) instead of an in-memory array to prevent data loss on server restarts.",
+          "Abstract data access into a separate 'service' or 'repository' layer to decouple storage logic from route handlers.",
+          "Introduce a validation library (e.g., Joi, Yup, Zod) for more robust and centralized input validation.",
+          "Implement authentication and authorization mechanisms (e.g., JWT, session-based) to secure API endpoints.",
+          "Add security middleware such as Helmet to set various HTTP headers for improved security, and consider rate limiting.",
+          "Structure the application with separate files for routes, controllers/handlers, and potentially services to improve modularity and maintainability.",
+          "Add a global error handling middleware to catch unhandled errors and send consistent error responses.",
+          "Consider adding a logging library (e.g., Winston, Morgan) for better operational visibility.",
+          "Write unit and integration tests for API endpoints and business logic."
+        ],
+        "critical_issues": [
+          "The application uses an in-memory data store, meaning all todo data will be lost every time the server restarts. This is unacceptable for any production-ready application.",
+          "Lack of authentication and authorization, making the API completely open and insecure for sensitive data or multi-user environments.",
+          "No robust error handling beyond basic 400/404 responses; unhandled exceptions could crash the server or expose sensitive information."
+        ],
+        "approved": "false",
+        "created_at": "2025-12-16T06:05:45.224Z"
+      },
+      {
+        "id": "775d98d4-80ec-4ae9-9eb6-9363a6bb3831",
+        "message_id": "de5d2d25-28dd-4936-b831-43ebe41e756e",
+        "score": 10,
+        "feedback": {
+          "security": {
+            "score": 10,
+            "feedback": "The code has no external dependencies, user inputs, or complex logic, making it inherently secure and free from common vulnerabilities."
+          },
+          "codeQuality": {
+            "score": 10,
+            "feedback": "The code is exceptionally clean, readable, and directly achieves its intended purpose without any unnecessary complexity."
+          },
+          "performance": {
+            "score": 10,
+            "feedback": "Execution is instantaneous and highly efficient for its task. Performance is optimal given the simplicity."
+          },
+          "bestPractices": {
+            "score": 10,
+            "feedback": "Follows the best practice for a basic 'Hello World' program by printing directly to standard output. Minimalist and effective."
+          },
+          "maintainability": {
+            "score": 10,
+            "feedback": "Extremely maintainable due to its simplicity, clarity, and lack of complexity. No future maintenance issues are foreseeable."
+          }
+        },
+        "suggestions": [
+          "While perfect for its current scope, for more substantial scripts, consider using a `if __name__ == '__main__':` block to define a clear entry point and allow the script to be importable without immediate execution."
+        ],
+        "critical_issues": [],
+        "approved": "true",
+        "created_at": "2025-12-16T06:25:25.302Z"
+      },
+      {
+        "id": "3ce24610-3be5-4b60-ac9e-63059f03c86b",
+        "message_id": "90293955-89e4-42e1-ae6e-82a0296712d7",
+        "score": 0,
+        "feedback": {},
+        "suggestions": [],
+        "critical_issues": [
+          "Review failed: {\"error\":{\"code\":503,\"message\":\"The model is overloaded. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+        ],
+        "approved": "false",
+        "created_at": "2025-12-16T10:09:12.633Z"
+      },
+      {
+        "id": "8c4c78cf-8b02-484d-912d-bcc1dd58bb3d",
+        "message_id": "d0970eab-3e6e-4362-b8ed-ebeaaf6b1a47",
+        "score": 0,
+        "feedback": {},
+        "suggestions": [],
+        "critical_issues": [
+          "Review failed: {\"error\":{\"code\":503,\"message\":\"The model is overloaded. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+        ],
+        "approved": "false",
+        "created_at": "2025-12-16T10:09:43.476Z"
+      },
+      {
+        "id": "15109aaa-8dda-44bd-8ff4-98c09e39d3dd",
+        "message_id": "e3726d59-41a8-44a4-ab27-00510ade5c7d",
+        "score": 10,
+        "feedback": {
+          "security": {
+            "score": 10,
+            "feedback": "No security vulnerabilities. The code does not handle user input, interact with external systems, or perform any operations that could introduce risks."
+          },
+          "codeQuality": {
+            "score": 10,
+            "feedback": "Excellent. The code is concise, perfectly readable, and achieves its objective without any errors or unnecessary complexity."
+          },
+          "performance": {
+            "score": 10,
+            "feedback": "Optimal performance for its trivial operation. Executes instantaneously with minimal resource consumption."
+          },
+          "bestPractices": {
+            "score": 10,
+            "feedback": "Adheres to Python's idiomatic way of printing output. It is simple and straightforward."
+          },
+          "maintainability": {
+            "score": 10,
+            "feedback": "Highly maintainable. The code is self-explanatory, easy to understand, and requires no complex maintenance or debugging."
+          }
+        },
+        "suggestions": [
+          "For a more complex script, consider adding a shebang (e.g., '#!/usr/bin/env python3') for direct execution and a docstring to explain the script's purpose (e.g., '\"\"\"A simple script to print 'Hello World'.\"\"\"'). However, for this specific, minimal example, these additions are not strictly necessary and could add unnecessary verbosity."
+        ],
+        "critical_issues": [],
+        "approved": "true",
+        "created_at": "2025-12-16T06:28:22.083Z"
+      },
+      {
+        "id": "26fa7fd4-3ae3-4353-9dc9-36f527698e4d",
+        "message_id": "0b29abaa-58db-49fc-ad1c-e09e56f1cc47",
+        "score": 9,
+        "feedback": {
+          "security": {
+            "score": 10,
+            "feedback": "There are no security concerns as the script does not handle any user input, external data, file operations, or network communication. It's a self-contained, simple loop."
+          },
+          "codeQuality": {
+            "score": 9,
+            "feedback": "The code is exceptionally clear, readable, and concise. Variable naming (`counter`) is descriptive, and basic error handling for `KeyboardInterrupt` is implemented correctly, allowing for graceful termination. F-strings are used effectively for output."
+          },
+          "performance": {
+            "score": 9,
+            "feedback": "Performance is intentionally constrained by `time.sleep(1)`, which is the core functionality of this script. The loop itself is highly efficient, with minimal CPU and memory overhead when not sleeping. For its purpose, it performs exactly as expected."
+          },
+          "bestPractices": {
+            "score": 8,
+            "feedback": "The script follows good practices for interactive console applications by handling user interruption (`Ctrl+C`) gracefully with a `try-except KeyboardInterrupt` block. It provides clear messages to the user."
+          },
+          "maintainability": {
+            "score": 10,
+            "feedback": "The code is extremely easy to understand and maintain due to its simplicity, clear purpose, and minimal lines of code. No complex logic, external dependencies, or intricate structures are involved."
+          }
+        },
+        "suggestions": [
+          "Consider wrapping the main logic in an `if __name__ == \"__main__\":` block for better module structure, although for this very simple script it's not strictly necessary.",
+          "If the sleep duration might change, consider defining `SLEEP_DURATION = 1` as a constant at the top of the file for easier modification."
+        ],
+        "critical_issues": [],
+        "approved": "true",
+        "created_at": "2025-12-16T06:30:42.512Z"
+      },
+      {
+        "id": "4bec1186-18b1-4170-b817-7246fe5eb12b",
+        "message_id": "e07adc56-ee2a-4f03-b2ec-f532d20bf010",
+        "score": 6,
+        "feedback": {
+          "security": {
+            "score": 4,
+            "feedback": "A critical security concern exists on the backend: user input (specifically the `title` field) is not sanitized before being stored in memory. While the current frontend renders this using `textContent` (mitigating immediate XSS in the browser), storing unsanitized input is a vulnerability. If this data were ever used in a context that interprets HTML or scripts (e.g., `innerHTML`, database storage, or logging), it could lead to Cross-Site Scripting (XSS) or other injection attacks. For a production application, sanitization is essential. Additionally, there is no authentication or authorization, but this is often outside the scope of a 'small app' demonstration."
+          },
+          "codeQuality": {
+            "score": 8,
+            "feedback": "The code is generally clean, well-structured, and easy to read. TypeScript is used effectively on the backend. The frontend JavaScript uses modern async/await syntax and has a logical flow. HTML is semantic and CSS is well-formatted. Minor points for improvement include the frontend's aggressive re-fetching for every CRUD operation."
+          },
+          "performance": {
+            "score": 6,
+            "feedback": "For a small todo application, the performance is acceptable. The in-memory data store on the backend provides very fast responses for CRUD operations. However, the frontend's pattern of re-fetching the entire list of todos after every add, update, or delete operation is inefficient. For applications with many items or frequent updates, this would cause unnecessary network traffic and potentially slower perceived responsiveness. A more performant approach would be to update the DOM directly or fetch only the affected item."
+          },
+          "bestPractices": {
+            "score": 7,
+            "feedback": "The backend Express API follows good RESTful principles, uses appropriate HTTP status codes, and includes basic input type validation. Static file serving and port configuration are handled correctly. On the frontend, `DOMContentLoaded` and `event.preventDefault()` are used. However, the frontend's approach of re-fetching all todos after every modification (add, update, delete) is not ideal for larger applications, as it can be inefficient and lead to unnecessary network requests. User feedback through `alert()` can be disruptive; a more subtle notification system would improve UX."
+          },
+          "maintainability": {
+            "score": 9,
+            "feedback": "The code is highly maintainable. The separation of concerns between HTML, CSS, and JavaScript is clear. The backend is written in TypeScript, which greatly aids maintainability through type safety. Functions and variables are well-named, and the logic is straightforward. The use of constants for API base URL and modular utility functions in JavaScript contributes to its readability and ease of modification. The in-memory data store simplifies understanding for a small example but would need to be replaced with a persistent solution for a production app."
+          }
+        },
+        "suggestions": [
+          "Implement input sanitization on the Express.js backend for all user-provided data (e.g., `title`) to prevent injection vulnerabilities, even for in-memory storage.",
+          "Refactor the frontend JavaScript to update the DOM directly after successful add/update/delete operations instead of re-fetching the entire list. Alternatively, fetch only the modified or newly created item.",
+          "Consider a more user-friendly notification system than `alert()` for conveying success or error messages (e.g., an in-page toast notification).",
+          "For persistent data, integrate a simple database (e.g., SQLite with `sequelize` or `prisma`, or a JSON file-based database like `lowdb`) instead of the in-memory array.",
+          "Improve the `enableEditMode` in `script.js` to either revert DOM changes on cancel or save without a full `fetchTodos()` if no changes were actually made or canceled."
+        ],
+        "critical_issues": [
+          "Lack of input sanitization on the backend for user-provided data, posing a potential injection vulnerability (e.g., XSS if `title` is not always handled safely by `textContent` in all display contexts)."
+        ],
+        "approved": "false",
+        "created_at": "2025-12-16T07:58:08.139Z"
+      },
+      {
+        "id": "5908c8b6-39f7-4d6a-a5d1-47c41e75bbab",
+        "message_id": "b5abba65-0344-4e85-a205-91f299fd1a5a",
+        "score": 9,
+        "feedback": {
+          "security": {
+            "score": 8,
+            "feedback": "Given the scope of the provided code (client-side display with mock data, no direct user input processing, or external API calls), there are no apparent security vulnerabilities. For a real-world application, secure API interactions and input validation would be crucial, but are outside this snippet's scope."
+          },
+          "codeQuality": {
+            "score": 9,
+            "feedback": "The code demonstrates high quality with clear, readable syntax, consistent naming, and effective use of TypeScript for type safety. React functional components and hooks are used appropriately. The styling with Tailwind CSS is well-integrated and clean."
+          },
+          "performance": {
+            "score": 9,
+            "feedback": "The application is very simple, rendering a single product card. Performance is excellent for this use case. React's `useState` hook is used efficiently for managing a small piece of state. No performance bottlenecks are visible."
+          },
+          "bestPractices": {
+            "score": 9,
+            "feedback": "Excellent adherence to best practices including component-based architecture, separation of concerns (types, data, components, app logic), and proper use of props for data flow and event handling. The removal of the unused `App.css` file is a good cleanup. Accessibility is considered with `alt` attributes for images."
+          },
+          "maintainability": {
+            "score": 9,
+            "feedback": "The project structure is highly maintainable, with clear separation of types (`product.ts`), data (`products.ts`), and UI components (`ProductCard.tsx`, `App.tsx`). The code is easy to understand, extend, and debug. Comments indicate future expansion points for more complex cart management."
+          }
+        },
+        "suggestions": [
+          "To expand the application, consider iterating over `mockProducts` in `App.tsx` to display multiple `ProductCard` components, ensuring to use a `key` prop when rendering lists.",
+          "Implement a more robust cart state management system, potentially using an array of product IDs or objects, instead of just a count, to track actual items in the cart.",
+          "For a larger application, consider global state management (e.g., React Context, Zustand, Redux) for the cart if its state needs to be accessed by many components."
+        ],
+        "critical_issues": [],
+        "approved": "true",
+        "created_at": "2025-12-16T08:14:23.735Z"
+      },
+      {
+        "id": "23900043-c603-48a0-b7cc-3f21e9929abe",
+        "message_id": "20dc2ae7-307e-4e5c-9115-ad9cf2dc708f",
+        "score": 8,
+        "feedback": {
+          "security": {
+            "score": 4,
+            "feedback": "As explicitly stated, the authentication is entirely simulated on the client-side. This is a critical security flaw for any real-world application, as it offers no actual protection against unauthorized access or manipulation. Passwords are handled in plain text (console logs), which is unacceptable for production. While acceptable for a learning demo, it requires a complete overhaul for production use. The suggestion to store tokens in `localStorage` can also lead to XSS vulnerabilities if not handled carefully."
+          },
+          "codeQuality": {
+            "score": 9,
+            "feedback": "The code quality is high. It uses TypeScript effectively for type safety, and components are well-structured. The use of functional components with hooks (useState, useNavigate) is standard and clean. JSX is well-formatted, and Tailwind CSS classes are applied consistently."
+          },
+          "performance": {
+            "score": 8,
+            "feedback": "Performance for this scale of application is good. It uses standard React practices and `react-router-dom` efficiently. `useState` is used appropriately. There are no obvious performance bottlenecks. The `setTimeout` for simulating API calls is a minor aspect for a demo but would need to be real async calls in production."
+          },
+          "bestPractices": {
+            "score": 8,
+            "feedback": "The implementation adheres to good practices for a React application, including clear component separation, proper use of `react-router-dom` for navigation and protected routes, and basic client-side form validation. Accessibility considerations like `htmlFor` for labels are present. The explicit mention of simulated authentication is crucial and good practice for a demo."
+          },
+          "maintainability": {
+            "score": 8,
+            "feedback": "The code is highly maintainable due to its clear file structure (components/pages), consistent styling with Tailwind CSS, and the use of TypeScript interfaces for props. Components are single-responsibility, making them easier to understand and modify. For a larger application, managing authentication state with prop drilling could become cumbersome, suggesting a need for Context API or a dedicated state management solution, but for this size, it's perfectly fine."
+          }
+        },
+        "suggestions": [
+          "Replace `alert()` calls with a more user-friendly, non-blocking UI feedback mechanism, such as toast notifications (e.g., `react-hot-toast`, `sonner`) or inline form error/success messages.",
+          "For robust form validation in a real application, consider using a form library like `react-hook-form` combined with a schema validation library such as `Zod` or `Yup` to handle complex rules and improve user experience.",
+          "For larger applications, consider using React Context API or a dedicated state management library (e.g., Zustand, Jotai) to manage the global `isAuthenticated` state and `onLogout` function, to avoid prop drilling.",
+          "Implement proper loading states for asynchronous operations (even simulated ones) to enhance user experience.",
+          "Abstract the protected route logic into a reusable `ProtectedRoute` component to keep `App.tsx` cleaner if more protected routes are added.",
+          "In a real application, implement comprehensive error handling for API calls, displaying meaningful messages to the user."
+        ],
+        "critical_issues": [
+          "The authentication mechanism is entirely client-side simulated, making it fundamentally insecure for protecting sensitive data or routes in a production environment. A secure backend is indispensable for handling user authentication, session management, and authorization securely.",
+          "There is no server-side validation for user input (e.g., on registration or login). All validation is performed client-side, which can be easily bypassed. Server-side validation is crucial for data integrity and security."
+        ],
+        "approved": "true",
+        "created_at": "2025-12-16T08:27:09.185Z"
+      }
+    ]
+  }
+}

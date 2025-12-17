@@ -3,16 +3,108 @@ import { MonacoEditor } from "@/components/editor/MonacoEditor";
 import { ChatInterface } from "@/components/chat/ChatInterface";
 import { ArchitectPanel } from "@/components/architect/ArchitectPanel";
 import { RuntimePanel } from "@/components/settings/RuntimePanel";
+import { XTerminal, useTerminalOutput } from "@/components/terminal/XTerminal";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { Terminal, Settings, Play, Share2, Shield, Database } from "lucide-react";
+import { Terminal, Play, Share2, Shield, Database, Square, LogOut, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useProjectStore } from "@/lib/store";
-import { useState } from "react";
+import { useAuth } from "@/hooks/use-auth";
+import { chatWs } from "@/lib/api";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { useTabsPersistence } from "@/hooks/useTabsPersistence";
+import { useState, useCallback } from "react";
 
 export default function Home() {
-  const { startArchitectReview, completeArchitectReview, architectReview } = useProjectStore();
+  const { 
+    startArchitectReview, 
+    completeArchitectReview, 
+    architectReview,
+    files,
+    activeFileId,
+    terminalOpen,
+    isExecuting,
+    currentJobId,
+    setTerminalOpen,
+    clearTerminal,
+    setExecuting,
+    setCurrentJobId,
+    projectId,
+  } = useProjectStore();
+  const { writeln } = useTerminalOutput();
+  const { user } = useAuth();
+  useTabsPersistence();
   const [showArchitect, setShowArchitect] = useState(false);
   const [showRuntime, setShowRuntime] = useState(false);
+
+  const findFileById = useCallback((nodes: typeof files, id: string): typeof files[0] | null => {
+    for (const node of nodes) {
+      if (node.id === id) return node;
+      if (node.children) {
+        const found = findFileById(node.children, id);
+        if (found) return found;
+      }
+    }
+    return null;
+  }, []);
+
+  const handleRunCode = useCallback(() => {
+    if (!projectId) {
+      writeln('No project selected', 'system');
+      setTerminalOpen(true);
+      return;
+    }
+
+    const jobId = `job-${Date.now()}`;
+    setCurrentJobId(jobId);
+    setExecuting(true);
+    setTerminalOpen(true);
+
+    chatWs.smartExecute(jobId, projectId, (data) => {
+      if (data.type === 'execute:analyzing') {
+        writeln('Analyzing project...', 'system');
+      } else if (data.type === 'execute:config') {
+        const config = data.config;
+        if (config?.entryPoint) {
+          writeln(`Detected: ${config.language} project`, 'system');
+          writeln(`Entry point: ${config.entryPoint}`, 'system');
+          if (config.missingDependencies?.length > 0) {
+            writeln(`Missing packages: ${config.missingDependencies.join(', ')}`, 'system');
+          }
+        }
+      } else if (data.type === 'execute:installing') {
+        writeln(`\nInstalling dependencies: ${data.packages?.join(', ') || ''}...`, 'system');
+      } else if (data.type === 'execute:started') {
+        const cmd = data.command || 'code';
+        writeln(`\nRunning: ${cmd}`, 'system');
+        writeln('─────────────────────────────────────────────────', 'system');
+      } else if (data.type === 'execute:output') {
+        const type = data.stream === 'stderr' ? 'stderr' : 'stdout';
+        if ((window as any).__terminalWrite) {
+          (window as any).__terminalWrite(data.data || '', type);
+        }
+      } else if (data.type === 'execute:complete') {
+        const status = data.exitCode === 0 ? 'completed successfully' : `exited with code ${data.exitCode}`;
+        writeln(`\nProcess ${status} (${data.duration}ms)`, 'system');
+        setExecuting(false);
+        setCurrentJobId(null);
+      } else if (data.type === 'execute:error' || data.type === 'execute:timeout') {
+        writeln(data.error || 'Execution failed', 'stderr');
+        setExecuting(false);
+        setCurrentJobId(null);
+      }
+    });
+  }, [projectId, writeln, setTerminalOpen, setExecuting, setCurrentJobId]);
+
+  const handleStopExecution = useCallback(() => {
+    if (currentJobId) {
+      chatWs.stopExecution(currentJobId);
+      writeln('Execution stopped by user', 'system');
+      setExecuting(false);
+      setCurrentJobId(null);
+    }
+  }, [currentJobId, writeln, setExecuting, setCurrentJobId]);
 
   const handleRunArchitect = () => {
     setShowArchitect(true);
@@ -82,17 +174,80 @@ export default function Home() {
             <span className="text-xs">Architect Review</span>
           </Button>
           <div className="w-px h-4 bg-border mx-1" />
-          <Button variant="ghost" size="sm" className="h-8 gap-2 text-muted-foreground hover:text-foreground">
-            <Play className="w-3.5 h-3.5" />
-            <span className="text-xs">Run</span>
-          </Button>
+          {isExecuting ? (
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="h-8 gap-2 text-red-500 hover:text-red-600 hover:bg-red-500/10"
+              onClick={handleStopExecution}
+            >
+              <Square className="w-3.5 h-3.5" />
+              <span className="text-xs">Stop</span>
+            </Button>
+          ) : (
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="h-8 gap-2 text-green-500 hover:text-green-600 hover:bg-green-500/10"
+              onClick={handleRunCode}
+            >
+              <Play className="w-3.5 h-3.5" />
+              <span className="text-xs">Run</span>
+            </Button>
+          )}
           <Button variant="outline" size="sm" className="h-8 gap-2 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20">
             <Share2 className="w-3.5 h-3.5" />
             <span className="text-xs">Share</span>
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground">
-            <Settings className="w-4 h-4" />
+          
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="h-8 gap-2 text-muted-foreground hover:text-foreground hover:bg-muted"
+            onClick={() => {
+              const projectId = useProjectStore.getState().projectId;
+              if (projectId) {
+                window.open(`/api/project/${projectId}/export`, '_blank');
+              }
+            }}
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span className="text-xs hidden sm:inline">Export</span>
           </Button>
+          
+          <div className="w-px h-4 bg-border mx-1" />
+          
+          <ThemeToggle />
+          
+          <div className="w-px h-4 bg-border mx-1" />
+          
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" className="h-8 gap-2 px-2">
+                <Avatar className="h-6 w-6">
+                  <AvatarImage src={user?.profileImageUrl || undefined} alt={user?.firstName || 'User'} />
+                  <AvatarFallback className="text-xs">
+                    {user?.firstName?.[0] || user?.email?.[0] || 'U'}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="text-xs max-w-[100px] truncate hidden sm:inline">
+                  {user?.firstName || user?.email?.split('@')[0] || 'User'}
+                </span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem 
+                onClick={async () => {
+                  await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+                  window.location.href = "/";
+                }}
+                className="flex items-center gap-2 cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </header>
 
@@ -108,9 +263,29 @@ export default function Home() {
           
           <ResizableHandle withHandle />
           
-          {/* Editor Area */}
+          {/* Editor Area with Terminal */}
           <ResizablePanel defaultSize={50} minSize={30}>
-            <MonacoEditor />
+            <ResizablePanelGroup direction="vertical">
+              <ResizablePanel defaultSize={terminalOpen ? 70 : 100} minSize={30}>
+                <MonacoEditor />
+              </ResizablePanel>
+              
+              {terminalOpen && (
+                <>
+                  <ResizableHandle withHandle />
+                  <ResizablePanel defaultSize={30} minSize={15} maxSize={50}>
+                    <XTerminal
+                      isOpen={terminalOpen}
+                      onClose={() => setTerminalOpen(false)}
+                      onRun={handleRunCode}
+                      onStop={handleStopExecution}
+                      isRunning={isExecuting}
+                      onClear={clearTerminal}
+                    />
+                  </ResizablePanel>
+                </>
+              )}
+            </ResizablePanelGroup>
           </ResizablePanel>
           
           <ResizableHandle withHandle />

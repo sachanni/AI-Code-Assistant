@@ -276,6 +276,8 @@ interface ClientEvents {
   'chat:cancel': { sessionId: string };
   'project:subscribe': { projectId: string };
   'file:change': { projectId: string; path: string; content: string };
+  'execute:start': { jobId: string; language: string; code: string; timeout?: number };
+  'execute:stop': { jobId: string };
 }
 ```
 
@@ -287,6 +289,12 @@ interface ServerEvents {
   'chat:complete': { sessionId: string; files?: FileChange[] };
   'chat:error': { sessionId: string; error: string };
   'architect:review': { sessionId: string; feedback: ArchitectFeedback };
+  'execute:started': { jobId: string };
+  'execute:output': { jobId: string; stream: 'stdout' | 'stderr'; data: string };
+  'execute:complete': { jobId: string; exitCode: number; duration: number };
+  'execute:error': { jobId: string; error: string };
+  'execute:timeout': { jobId: string; error: string };
+  'execute:stopped': { jobId: string };
 }
 ```
 
@@ -540,11 +548,15 @@ interface ArchitectReview {
 - [x] File display and download
 - [x] Session management
 
-### Phase 2: Enhanced (2-3 weeks) - PARTIALLY COMPLETED
+### Phase 2: Enhanced (2-3 weeks) - MOSTLY COMPLETED
 - [x] Virtual file system (database-backed file storage)
 - [x] Architect review system (AI-powered code analysis with scoring)
 - [x] Conversation history persistence (PostgreSQL storage)
-- [ ] Code execution (Python/Node.js)
+- [x] Code execution (Python/Node.js/TypeScript/Bash)
+  - Real-time streaming output via WebSocket
+  - Terminal UI with Run/Stop controls
+  - 30-second timeout for runaway processes
+  - Sandboxed execution with child_process.spawn()
 - [ ] Project templates
 - [ ] User authentication
 
